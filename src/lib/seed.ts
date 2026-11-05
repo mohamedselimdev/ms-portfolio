@@ -176,7 +176,7 @@ export function createSeed(): Content {
         "updatedAt": "2026-11-05T12:00:00.000Z",
         "slug": "shams",
         "category": "web-apps",
-        "image": "/images/projects/shams/cover.webp",
+        "image": "/images/projects/shams/cover-v2.webp",
         "featured": true,
         "year": "2026",
         "role": {
@@ -201,10 +201,10 @@ export function createSeed(): Content {
         },
         "gallery": [
           {
-            "src": "/images/projects/shams/cover.webp",
+            "src": "/images/projects/shams/cover-v2.webp",
             "caption": {
-              "en": "Concept mockup of the Shams admin console",
-              "ar": "تصور تصميمي للوحة إدارة شمس"
+              "en": "Shams admin console",
+              "ar": "لوحة إدارة شمس"
             }
           }
         ],
@@ -233,8 +233,8 @@ export function createSeed(): Content {
           "ar": "تصميم المعمارية وقاعدة البيانات\nالخدمات الخلفية وقواعد العمل\nالمصادقة والتحكم بالصلاحيات\nواجهة المتجر ولوحة الإدارة\nالاختبارات وCI"
         },
         "results": {
-          "en": "Source is public. The project is under development and is not deployed. Payments are verified with a sandbox gateway only; Paymob needs live credentials and has not been verified against the live service.",
-          "ar": "الكود متاح للعرض. المشروع قيد التطوير وغير منشور. المدفوعات جُرّبت مع بوابة تجريبية فقط، وتحتاج Paymob بيانات حقيقية ولم تُختبر على الخدمة الفعلية."
+          "en": "Source is public. The project is under development and is not deployed yet. Payments are verified with a sandbox gateway only; Paymob needs live credentials and has not been verified against the live service.",
+          "ar": "الكود متاح للعرض. المشروع قيد التطوير وغير منشور بعد. المدفوعات جُرّبت مع بوابة تجريبية فقط، وتحتاج Paymob بيانات حقيقية ولم تُختبر على الخدمة الفعلية."
         }
       },
       {
@@ -244,7 +244,7 @@ export function createSeed(): Content {
         "updatedAt": "2026-11-05T12:00:00.000Z",
         "slug": "hesban",
         "category": "web-apps",
-        "image": "/images/projects/hesban/cover.webp",
+        "image": "/images/projects/hesban/cover-v2.webp",
         "featured": true,
         "year": "2026",
         "role": {
@@ -269,10 +269,10 @@ export function createSeed(): Content {
         },
         "gallery": [
           {
-            "src": "/images/projects/hesban/cover.webp",
+            "src": "/images/projects/hesban/cover-v2.webp",
             "caption": {
-              "en": "Concept mockup of the Hesban POS screen",
-              "ar": "تصور تصميمي لشاشة نقطة البيع في حسبان"
+              "en": "Hesban point of sale",
+              "ar": "شاشة البيع في حسبان"
             }
           }
         ],
@@ -301,8 +301,8 @@ export function createSeed(): Content {
           "ar": "تخطيط المنتج والتوثيق\nتطبيق Electron وReact\nقاعدة البيانات والقواعد المحاسبية\nالأمان والاختبارات"
         },
         "results": {
-          "en": "Source is public under an all-rights-reserved licence. The project is in development: the foundation, authentication and audit layers are built and tested; the point of sale screens are planned for the following weeks.",
-          "ar": "الكود متاح للعرض بترخيص يحفظ الحقوق. المشروع قيد التطوير: الأساس والمصادقة وسجل التدقيق مبنية ومختبرة، وشاشات نقطة البيع مخططة للأسابيع التالية."
+          "en": "Source is public under an all-rights-reserved licence. The project is in development: the foundation, authentication and audit layers are built and tested; the point of sale screens come next.",
+          "ar": "الكود متاح للعرض بترخيص يحفظ الحقوق. المشروع قيد التطوير: الأساس والمصادقة وسجل التدقيق مبنية ومختبرة، وشاشات نقطة البيع هي المرحلة التالية."
         }
       },
       {

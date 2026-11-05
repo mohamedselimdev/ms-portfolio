@@ -170,6 +170,210 @@ export function createSeed(): Content {
 
     projects: [
       {
+        "id": "prj-shams",
+        "order": 11,
+        "status": "published",
+        "updatedAt": "2026-11-05T12:00:00.000Z",
+        "slug": "shams",
+        "category": "web-apps",
+        "image": "/images/projects/shams/cover.webp",
+        "featured": true,
+        "year": "2026",
+        "role": {
+          "en": "Full-Stack Developer",
+          "ar": "مطوّر ويب متكامل"
+        },
+        "client": {
+          "en": "",
+          "ar": ""
+        },
+        "timeline": {
+          "en": "",
+          "ar": ""
+        },
+        "title": {
+          "en": "Shams — Optical Retail Platform",
+          "ar": "شمس — منصة تجزئة النظارات"
+        },
+        "summary": {
+          "en": "Commerce and operations platform for an optical chain: Arabic RTL storefront, lens configurator, multi-branch inventory, orders, returns, POS and reports.",
+          "ar": "منصة تجارة وعمليات لسلسلة نظارات: متجر عربي RTL، ومُهيّئ العدسات، ومخزون متعدد الفروع، وطلبات ومرتجعات ونقطة بيع وتقارير."
+        },
+        "gallery": [
+          {
+            "src": "/images/projects/shams/cover.webp",
+            "caption": {
+              "en": "Concept mockup of the Shams admin console",
+              "ar": "تصور تصميمي للوحة إدارة شمس"
+            }
+          }
+        ],
+        "stack": "Next.js, React, TypeScript, Prisma, PostgreSQL, Tailwind CSS, better-auth, Vitest, Playwright",
+        "liveUrl": "",
+        "githubUrl": "https://github.com/mohamedselimdev/shams-optical-platform",
+        "projectStatus": "in-progress",
+        "overview": {
+          "en": "A modular monolith for an Egyptian optical chain. It covers the storefront, a prescription-lens configurator, branch inventory, orders, returns, CRM, purchasing, promotions, loyalty, staff roles, a CMS, analytics and a point of sale.",
+          "ar": "نظام موحّد لسلسلة نظارات مصرية يغطي المتجر ومُهيّئ العدسات الطبية ومخزون الفروع والطلبات والمرتجعات وإدارة العملاء والمشتريات والعروض والولاء وأدوار الموظفين وإدارة المحتوى والتحليلات ونقطة البيع."
+        },
+        "challenge": {
+          "en": "Keep stock, money and permissions correct across several branches and many staff roles, while the storefront stays Arabic-first and fast.",
+          "ar": "الحفاظ على صحة المخزون والأموال والصلاحيات عبر عدة فروع وأدوار متعددة، مع متجر عربي أولًا وسريع."
+        },
+        "solution": {
+          "en": "Integer-piaster money and VAT engine, append-only ledgers enforced by database triggers, server-enforced branch-scoped RBAC, a Postgres job queue, an audit log, a per-request CSP and an automated test and CI pipeline.",
+          "ar": "محرك أموال وضرائب بالقروش الصحيحة، وسجلات لا تُعدَّل مفروضة بمحفزات قاعدة البيانات، وصلاحيات مفروضة من الخادم بنطاق الفرع، وطابور مهام على Postgres، وسجل تدقيق وسياسة CSP لكل طلب، وخط اختبارات وCI آلي."
+        },
+        "features": {
+          "en": "73 database models\n52 permissions and 11 system roles\nLens configurator with a server-authoritative price matrix\nMulti-branch inventory with append-only movements\nOrders, returns, loyalty and payments abstraction\nPoint of sale and reports\nAppend-only audit log\nArabic RTL storefront",
+          "ar": "73 نموذجًا في قاعدة البيانات\n52 صلاحية و11 دورًا\nمُهيّئ عدسات بمصفوفة أسعار يحسبها الخادم\nمخزون متعدد الفروع بحركات لا تُعدَّل\nطلبات ومرتجعات وولاء وطبقة مدفوعات\nنقطة بيع وتقارير\nسجل تدقيق لا يُعدَّل\nمتجر عربي RTL"
+        },
+        "responsibilities": {
+          "en": "Architecture and database design\nBackend services and business rules\nAuthentication and role-based access\nStorefront and admin interface\nTesting and CI",
+          "ar": "تصميم المعمارية وقاعدة البيانات\nالخدمات الخلفية وقواعد العمل\nالمصادقة والتحكم بالصلاحيات\nواجهة المتجر ولوحة الإدارة\nالاختبارات وCI"
+        },
+        "results": {
+          "en": "Source is public. The project is under development and is not deployed. Payments are verified with a sandbox gateway only; Paymob needs live credentials and has not been verified against the live service.",
+          "ar": "الكود متاح للعرض. المشروع قيد التطوير وغير منشور. المدفوعات جُرّبت مع بوابة تجريبية فقط، وتحتاج Paymob بيانات حقيقية ولم تُختبر على الخدمة الفعلية."
+        }
+      },
+      {
+        "id": "prj-hesban",
+        "order": 12,
+        "status": "published",
+        "updatedAt": "2026-11-05T12:00:00.000Z",
+        "slug": "hesban",
+        "category": "web-apps",
+        "image": "/images/projects/hesban/cover.webp",
+        "featured": true,
+        "year": "2026",
+        "role": {
+          "en": "Full-Stack Developer",
+          "ar": "مطوّر ويب متكامل"
+        },
+        "client": {
+          "en": "",
+          "ar": ""
+        },
+        "timeline": {
+          "en": "",
+          "ar": ""
+        },
+        "title": {
+          "en": "Hesban — Offline Arabic POS",
+          "ar": "حِسبان — نقطة بيع عربية أوفلاين"
+        },
+        "summary": {
+          "en": "Offline Windows point of sale for small Egyptian retail shops: sales, inventory, purchasing, balances and cash management, in Arabic first.",
+          "ar": "نقطة بيع تعمل بدون إنترنت على ويندوز للمحلات الصغيرة في مصر: مبيعات ومخزون ومشتريات وأرصدة وخزينة، بالعربية أولًا."
+        },
+        "gallery": [
+          {
+            "src": "/images/projects/hesban/cover.webp",
+            "caption": {
+              "en": "Concept mockup of the Hesban POS screen",
+              "ar": "تصور تصميمي لشاشة نقطة البيع في حسبان"
+            }
+          }
+        ],
+        "stack": "Electron, React, TypeScript, SQLite (encrypted), Zod, Vitest",
+        "liveUrl": "",
+        "githubUrl": "https://github.com/mohamedselimdev/hesban",
+        "projectStatus": "in-progress",
+        "overview": {
+          "en": "A desktop application for shop owners who need a reliable till and stock record without depending on the internet. It is planned as a 16-week roadmap with documented business rules, a threat model and a testing strategy.",
+          "ar": "تطبيق سطح مكتب لأصحاب المحلات يحتاجون خزينة وسجل مخزون موثوقين دون الاعتماد على الإنترنت. مبني على خطة 16 أسبوعًا مع قواعد عمل موثقة ونموذج تهديدات واستراتيجية اختبار."
+        },
+        "challenge": {
+          "en": "Money and stock must never drift, even after a crash or power cut, and the app has to run on low-end shop PCs in Arabic.",
+          "ar": "يجب ألا يختل المال أو المخزون حتى بعد انهيار البرنامج أو انقطاع الكهرباء، مع العمل على أجهزة المحلات البسيطة بالعربية."
+        },
+        "solution": {
+          "en": "Encrypted local database, a secure Electron shell, role-based access with a tamper-evident audit log, invariant and property tests on the accounting rules, and an Arabic RTL interface.",
+          "ar": "قاعدة بيانات محلية مشفّرة، وغلاف Electron آمن، وصلاحيات بأدوار مع سجل تدقيق يكشف العبث، واختبارات خصائص على القواعد المحاسبية، وواجهة عربية RTL."
+        },
+        "features": {
+          "en": "Offline Arabic RTL desktop app\nEncrypted local database\nUsers, roles and audit log\nRound-trip and invariant tests for stock and money\nDocumented business rules, threat model and ADRs",
+          "ar": "تطبيق عربي RTL يعمل بدون إنترنت\nقاعدة بيانات محلية مشفّرة\nمستخدمون وأدوار وسجل تدقيق\nاختبارات للمخزون والمال\nقواعد عمل ونموذج تهديدات وقرارات معمارية موثقة"
+        },
+        "responsibilities": {
+          "en": "Product planning and documentation\nElectron and React application\nDatabase and accounting rules\nSecurity and testing",
+          "ar": "تخطيط المنتج والتوثيق\nتطبيق Electron وReact\nقاعدة البيانات والقواعد المحاسبية\nالأمان والاختبارات"
+        },
+        "results": {
+          "en": "Source is public under an all-rights-reserved licence. The project is in development: the foundation, authentication and audit layers are built and tested; the point of sale screens are planned for the following weeks.",
+          "ar": "الكود متاح للعرض بترخيص يحفظ الحقوق. المشروع قيد التطوير: الأساس والمصادقة وسجل التدقيق مبنية ومختبرة، وشاشات نقطة البيع مخططة للأسابيع التالية."
+        }
+      },
+      {
+        "id": "prj-shrouk",
+        "order": 13,
+        "status": "published",
+        "updatedAt": "2026-11-05T12:00:00.000Z",
+        "slug": "shrouk",
+        "category": "web-apps",
+        "image": "/images/projects/shrouk/cover.webp",
+        "featured": true,
+        "year": "2026",
+        "role": {
+          "en": "Full-Stack Developer",
+          "ar": "مطوّر ويب متكامل"
+        },
+        "client": {
+          "en": "",
+          "ar": ""
+        },
+        "timeline": {
+          "en": "",
+          "ar": ""
+        },
+        "title": {
+          "en": "Shrouk — Eyewear E-Commerce",
+          "ar": "شروق — متجر نظارات إلكتروني"
+        },
+        "summary": {
+          "en": "Arabic-first eyewear store for Egypt on Cloudflare Workers, with a staff dashboard protected by multi-factor login and branch-scoped roles.",
+          "ar": "متجر نظارات عربي أولًا لمصر على Cloudflare Workers، مع لوحة موظفين بتحقق متعدد الخطوات وأدوار بنطاق الفرع."
+        },
+        "gallery": [
+          {
+            "src": "/images/projects/shrouk/cover.webp",
+            "caption": {
+              "en": "Shrouk storefront on staging",
+              "ar": "واجهة متجر شروق على النسخة التجريبية"
+            }
+          }
+        ],
+        "stack": "React Router, Cloudflare Workers, Tailwind CSS, Drizzle, PostgreSQL (Hyperdrive), Cloudflare R2, Playwright",
+        "liveUrl": "",
+        "githubUrl": "https://github.com/mohamedselimdev/sherouk",
+        "projectStatus": "in-progress",
+        "overview": {
+          "en": "A premium eyewear store with Arabic RTL and English layouts, a product catalogue, cart and checkout, branches, SEO, and a staff dashboard for orders, finance, customers and audit.",
+          "ar": "متجر نظارات راقٍ بتخطيط عربي RTL وإنجليزي، وكتالوج منتجات وسلة ودفع وفروع وSEO، ولوحة موظفين للطلبات والمالية والعملاء والتدقيق."
+        },
+        "challenge": {
+          "en": "Build a production-grade store that is fast on Cloudflare, accessible, indexable, and safe for staff to run across several branches.",
+          "ar": "بناء متجر بجودة الإنتاج سريع على Cloudflare ويدعم إمكانية الوصول ومحركات البحث وآمن لإدارة الموظفين عبر عدة فروع."
+        },
+        "solution": {
+          "en": "Server-rendered storefront on Workers, scrypt passwords with server sessions and mandatory TOTP for staff, RBAC with branch scope, nonce-based CSP, SEO metadata and sitemap, and automated accessibility and end-to-end tests.",
+          "ar": "متجر مُصيَّر على الخادم فوق Workers، وكلمات مرور بـ scrypt وجلسات خادم وتحقق TOTP إلزامي للموظفين، وصلاحيات بنطاق الفرع، وسياسة CSP بـ nonce، وبيانات SEO وخريطة موقع، واختبارات وصول وشاملة آلية."
+        },
+        "features": {
+          "en": "Arabic RTL and English storefront\nLight and dark themes\nCatalogue, cart and checkout\nStaff dashboard: orders, finance with CSV export, customers, branches, audit log\nMandatory TOTP for staff and branch-scoped roles\nSEO: canonical, hreflang, JSON-LD, sitemap",
+          "ar": "متجر عربي RTL وإنجليزي\nمظهر فاتح وداكن\nكتالوج وسلة ودفع\nلوحة موظفين: الطلبات والمالية مع تصدير CSV والعملاء والفروع وسجل التدقيق\nTOTP إلزامي للموظفين وأدوار بنطاق الفرع\nSEO: canonical وhreflang وJSON-LD وخريطة موقع"
+        },
+        "responsibilities": {
+          "en": "Design implementation\nStorefront and dashboard\nDatabase, authentication and roles\nSecurity headers and accessibility\nTesting and deployment",
+          "ar": "تنفيذ التصميم\nالمتجر ولوحة الإدارة\nقاعدة البيانات والمصادقة والأدوار\nرؤوس الأمان وإمكانية الوصول\nالاختبارات والنشر"
+        },
+        "results": {
+          "en": "In development. A staging environment was deployed; online payments are not enabled and the product content is placeholder demonstration content until the real catalogue is added.",
+          "ar": "قيد التطوير. نُشرت نسخة تجريبية، والدفع الإلكتروني غير مفعّل ومحتوى المنتجات تجريبي لحين إضافة الكتالوج الحقيقي."
+        }
+      },
+      {
         "id": "prj-hager",
         "order": 1,
         "status": "published",

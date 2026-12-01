@@ -78,6 +78,8 @@ const ar: Messages = {
     solution: "الحل",
     results: "النتائج",
     features: "الميزات الرئيسية",
+    dashboard: "لوحة التحكم والأنظمة المتكاملة",
+    dashboardSubtitle: "ما يديره صاحب النشاط من اللوحة والأنظمة التي تعمل خلف الموقع.",
     screenshots: "لقطات من المشروع",
     screenshotsSubtitle: "نظرة أقرب على المنتج وشاشاته الرئيسية.",
     techStack: "التقنيات المستخدمة",

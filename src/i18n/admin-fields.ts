@@ -51,6 +51,7 @@ export const FIELD_LABELS: Record<string, L> = {
   solution: l("Solution", "الحل"),
   results: l("Results (leave empty if unknown)", "النتائج (اتركها فارغة إن لم تكن معروفة)"),
   features: l("Features", "الميزات"),
+  dashboard: l("Control Panel & Integrated Systems", "لوحة التحكم والأنظمة المتكاملة"),
   responsibilities: l("Responsibilities", "المسؤوليات"),
   gallery: l("Screenshots", "لقطات الشاشة"),
   name: l("Name", "الاسم"),

@@ -127,6 +127,8 @@ export interface Project extends BaseItem {
   challenge: L;
   solution: L;
   features: L;
+  /** Prose about the admin dashboard and the integrated systems behind the project. */
+  dashboard?: L;
   responsibilities: L;
   results: L;
 }

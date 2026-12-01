@@ -159,6 +159,7 @@ export const SECTIONS: Section[] = [
       { name: "solution", type: "ltextarea", max: 2000, full: true },
       { name: "results", type: "ltextarea", max: 1500, full: true },
       { name: "features", type: "llines", max: 2000, full: true },
+      { name: "dashboard", type: "ltextarea", max: 4000, full: true },
       { name: "responsibilities", type: "llines", max: 1500, full: true },
       { name: "gallery", type: "gallery", full: true },
     ],

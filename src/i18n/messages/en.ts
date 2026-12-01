@@ -76,6 +76,8 @@ const en = {
     solution: "The Solution",
     results: "The Results",
     features: "Key Features",
+    dashboard: "Control Panel & Integrated Systems",
+    dashboardSubtitle: "What the owner manages from the dashboard and the systems working behind the site.",
     screenshots: "Project Screenshots",
     screenshotsSubtitle: "A closer look at the product and its key screens.",
     techStack: "Tech Stack",

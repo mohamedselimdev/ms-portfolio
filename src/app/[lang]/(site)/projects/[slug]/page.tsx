@@ -36,6 +36,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const [name, tagline] = title.split("—").map((s) => s.trim());
   const features = lines(project.features, lang);
   const responsibilities = lines(project.responsibilities, lang);
+  const dashboard = lines(project.dashboard, lang);
   const stack = list(project.stack);
   const testimonial = published(content.testimonials).find((x) => x.projectSlug === project.slug);
 
@@ -192,6 +193,22 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {dashboard.length > 0 && (
+        <section className="container-x pt-14" aria-labelledby="dashboard-title">
+          <div className="mb-6" data-reveal>
+            <h2 id="dashboard-title" className="heading-lg">
+              {t.projects.dashboard}
+            </h2>
+            <p className="mt-2 text-muted">{t.projects.dashboardSubtitle}</p>
+          </div>
+          <div className="card flex max-w-4xl flex-col gap-4 p-5 text-base leading-relaxed text-fg/90 sm:p-6" data-reveal>
+            {dashboard.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
         </section>
       )}
 

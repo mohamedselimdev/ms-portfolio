@@ -1194,52 +1194,52 @@ export function createSeed(): Content {
           "ar": "متجر عربي/إنجليزي شغّال لمحل هواتف وإكسسوارات: كتالوج وسلة وطلب عبر واتساب وطلبات صيانة، ولوحة تحكم كاملة للمنتجات والطلبات وصلاحيات الفريق ولوحة تقارير وإحصائيات."
         },
         "category": "e-commerce",
-        "image": "/images/projects/hema-phone/cover.webp",
+        "image": "/images/projects/hema-phone/cover-live.webp",
         "gallery": [
           {
-            "src": "/images/projects/hema-phone/cover.webp",
+            "src": "/images/projects/hema-phone/cover-live.webp",
             "caption": {
               "en": "Storefront on desktop and mobile",
               "ar": "المتجر على الكمبيوتر والموبايل"
             }
           },
           {
-            "src": "/images/projects/hema-phone/products.webp",
+            "src": "/images/projects/hema-phone/products-live.webp",
             "caption": {
               "en": "Product cards with discounts and stock status",
               "ar": "بطاقات المنتجات مع الخصومات وحالة المخزون"
             }
           },
           {
-            "src": "/images/projects/hema-phone/order.webp",
+            "src": "/images/projects/hema-phone/order-live.webp",
             "caption": {
-              "en": "Cart and order confirmation",
-              "ar": "السلة وتأكيد الطلب"
+              "en": "Cart and checkout",
+              "ar": "السلة وخطوات إتمام الطلب"
             }
           },
           {
-            "src": "/images/projects/hema-phone/mobile.webp",
+            "src": "/images/projects/hema-phone/mobile-live.webp",
             "caption": {
               "en": "Mobile storefront and product grid",
               "ar": "المتجر وشبكة المنتجات على الموبايل"
             }
           },
           {
-            "src": "/images/projects/hema-phone/admin-team.webp",
+            "src": "/images/projects/hema-phone/admin-team-live.webp",
             "caption": {
               "en": "Admin: team accounts and role-based permissions",
               "ar": "لوحة التحكم: حسابات الفريق والصلاحيات"
             }
           },
           {
-            "src": "/images/projects/hema-phone/dashboard-overview.webp",
+            "src": "/images/projects/hema-phone/dashboard-overview-live.webp",
             "caption": {
               "en": "Dashboard overview (demo data)",
               "ar": "نظرة عامة على لوحة التحكم (بيانات تجريبية)"
             }
           },
           {
-            "src": "/images/projects/hema-phone/dashboard-orders.webp",
+            "src": "/images/projects/hema-phone/dashboard-orders-live.webp",
             "caption": {
               "en": "Orders board by status (demo data)",
               "ar": "لوحة الطلبات حسب الحالة (بيانات تجريبية)"
@@ -2186,7 +2186,7 @@ export function createSeed(): Content {
       },
       {
         "id": "m-hema-phone-cover",
-        "url": "/images/projects/hema-phone/cover.webp",
+        "url": "/images/projects/hema-phone/cover-live.webp",
         "name": "hema-phone-cover.webp",
         "type": "image/webp",
         "size": 0,
@@ -2194,7 +2194,7 @@ export function createSeed(): Content {
       },
       {
         "id": "m-hema-phone-products",
-        "url": "/images/projects/hema-phone/products.webp",
+        "url": "/images/projects/hema-phone/products-live.webp",
         "name": "hema-phone-products.webp",
         "type": "image/webp",
         "size": 0,
@@ -2202,7 +2202,7 @@ export function createSeed(): Content {
       },
       {
         "id": "m-hema-phone-order",
-        "url": "/images/projects/hema-phone/order.webp",
+        "url": "/images/projects/hema-phone/order-live.webp",
         "name": "hema-phone-order.webp",
         "type": "image/webp",
         "size": 0,
@@ -2210,7 +2210,7 @@ export function createSeed(): Content {
       },
       {
         "id": "m-hema-phone-mobile",
-        "url": "/images/projects/hema-phone/mobile.webp",
+        "url": "/images/projects/hema-phone/mobile-live.webp",
         "name": "hema-phone-mobile.webp",
         "type": "image/webp",
         "size": 0,
@@ -2218,7 +2218,7 @@ export function createSeed(): Content {
       },
       {
         "id": "m-hema-phone-admin-team",
-        "url": "/images/projects/hema-phone/admin-team.webp",
+        "url": "/images/projects/hema-phone/admin-team-live.webp",
         "name": "hema-phone-admin-team.webp",
         "type": "image/webp",
         "size": 0,

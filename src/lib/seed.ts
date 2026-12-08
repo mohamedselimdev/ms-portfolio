@@ -206,6 +206,41 @@ export function createSeed(): Content {
               "en": "Shams admin console",
               "ar": "لوحة إدارة شمس"
             }
+          },
+          {
+            "src": "/images/projects/shams/dashboard-overview.webp",
+            "caption": {
+              "en": "Dashboard overview: net sales, margin, conversion and work waiting for action",
+              "ar": "نظرة عامة في لوحة التحكم: صافي المبيعات والهامش والتحويل والمهام المنتظرة"
+            }
+          },
+          {
+            "src": "/images/projects/shams/dashboard-orders.webp",
+            "caption": {
+              "en": "Orders screen with the status and payment of each order",
+              "ar": "شاشة الطلبات بحالة ودفع كل طلب"
+            }
+          },
+          {
+            "src": "/images/projects/shams/dashboard-pos.webp",
+            "caption": {
+              "en": "Point of sale for walk-in cash and card sales",
+              "ar": "نقطة البيع لعملاء الفرع بالنقد أو البطاقة"
+            }
+          },
+          {
+            "src": "/images/projects/shams/dashboard-inventory.webp",
+            "caption": {
+              "en": "Branch inventory levels",
+              "ar": "مستويات المخزون في الفروع"
+            }
+          },
+          {
+            "src": "/images/projects/shams/dashboard-roles.webp",
+            "caption": {
+              "en": "Roles and permissions: system roles and custom roles",
+              "ar": "الأدوار والصلاحيات: أدوار جاهزة وأدوار مخصصة"
+            }
           }
         ],
         "stack": "Next.js, React, TypeScript, Prisma, PostgreSQL, Tailwind CSS, better-auth, Vitest, Playwright",
@@ -1060,6 +1095,41 @@ export function createSeed(): Content {
               "en": "Booking and English homepage on mobile",
               "ar": "الحجز والنسخة الإنجليزية على الموبايل"
             }
+          },
+          {
+            "src": "/images/projects/basaer/dashboard-appointments.webp",
+            "caption": {
+              "en": "Appointments list with status and booking reference",
+              "ar": "قائمة المواعيد بالحالة ورقم الحجز"
+            }
+          },
+          {
+            "src": "/images/projects/basaer/dashboard-calendar.webp",
+            "caption": {
+              "en": "Calendar view of booked appointments",
+              "ar": "عرض التقويم للمواعيد المحجوزة"
+            }
+          },
+          {
+            "src": "/images/projects/basaer/dashboard-doctors.webp",
+            "caption": {
+              "en": "Doctors management",
+              "ar": "إدارة الأطباء"
+            }
+          },
+          {
+            "src": "/images/projects/basaer/dashboard-patients.webp",
+            "caption": {
+              "en": "Patient records",
+              "ar": "سجلات المرضى"
+            }
+          },
+          {
+            "src": "/images/projects/basaer/dashboard-roles.webp",
+            "caption": {
+              "en": "Staff roles and permissions",
+              "ar": "أدوار الموظفين وصلاحياتهم"
+            }
           }
         ],
         "stack": "Next.js, React, TypeScript, Tailwind CSS, Prisma, Zod, Cloudflare Workers, Cloudflare D1, Cloudflare R2, Vitest, Playwright",
@@ -1280,6 +1350,41 @@ export function createSeed(): Content {
             "caption": {
               "en": "Mobile views in English and Arabic",
               "ar": "شاشات الموبايل بالإنجليزية والعربية"
+            }
+          },
+          {
+            "src": "/images/projects/portfolio/dashboard-overview.webp",
+            "caption": {
+              "en": "Admin overview of the site content",
+              "ar": "نظرة عامة على محتوى الموقع في لوحة الإدارة"
+            }
+          },
+          {
+            "src": "/images/projects/portfolio/dashboard-projects.webp",
+            "caption": {
+              "en": "Projects editor with Arabic and English fields",
+              "ar": "محرر المشاريع بحقول عربية وإنجليزية"
+            }
+          },
+          {
+            "src": "/images/projects/portfolio/dashboard-hero.webp",
+            "caption": {
+              "en": "Home page hero editor",
+              "ar": "محرر واجهة الصفحة الرئيسية"
+            }
+          },
+          {
+            "src": "/images/projects/portfolio/dashboard-seo.webp",
+            "caption": {
+              "en": "SEO settings: titles and descriptions",
+              "ar": "إعدادات SEO: العناوين والأوصاف"
+            }
+          },
+          {
+            "src": "/images/projects/portfolio/dashboard-media.webp",
+            "caption": {
+              "en": "Media library stored on Cloudflare R2",
+              "ar": "مكتبة الوسائط على Cloudflare R2"
             }
           }
         ],

@@ -217,8 +217,8 @@ export function createSeed(): Content {
           {
             "src": "/images/projects/shams/dashboard-orders.webp",
             "caption": {
-              "en": "Orders screen with the status and payment of each order",
-              "ar": "شاشة الطلبات بحالة ودفع كل طلب"
+              "en": "Orders: filters by status, branch and channel, payment and fulfilment per order, CSV export",
+              "ar": "الطلبات: فلترة بالحالة والفرع والقناة، وحالة الدفع والاستلام لكل طلب، وتصدير CSV"
             }
           },
           {
@@ -231,8 +231,8 @@ export function createSeed(): Content {
           {
             "src": "/images/projects/shams/dashboard-inventory.webp",
             "caption": {
-              "en": "Branch inventory levels",
-              "ar": "مستويات المخزون في الفروع"
+              "en": "Inventory: stock and value per branch, reserved and available per item, adjustments recorded in the stock ledger",
+              "ar": "المخزون: الرصيد والقيمة لكل فرع، والمحجوز والمتاح لكل صنف، وتسويات تُسجَّل في دفتر الحركات"
             }
           },
           {

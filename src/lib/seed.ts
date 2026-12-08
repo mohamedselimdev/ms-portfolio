@@ -210,8 +210,8 @@ export function createSeed(): Content {
           {
             "src": "/images/projects/shams/dashboard-overview.webp",
             "caption": {
-              "en": "Dashboard overview: net sales, margin, conversion and work waiting for action",
-              "ar": "نظرة عامة في لوحة التحكم: صافي المبيعات والهامش والتحويل والمهام المنتظرة"
+              "en": "Overview: net sales, average order, gross margin, refunds and conversion, with daily sales, sales by branch and a date and branch filter",
+              "ar": "نظرة عامة: صافي المبيعات ومتوسط الطلب ومجمل الربح والمستردات ومعدل التحويل، مع المبيعات اليومية ومبيعات كل فرع وفلتر بالتاريخ والفرع"
             }
           },
           {
@@ -224,8 +224,8 @@ export function createSeed(): Content {
           {
             "src": "/images/projects/shams/dashboard-pos.webp",
             "caption": {
-              "en": "Point of sale for walk-in cash and card sales",
-              "ar": "نقطة البيع لعملاء الفرع بالنقد أو البطاقة"
+              "en": "Point of sale: scan a barcode or SKU, link the customer by mobile, apply a coupon, take cash or card, and see today's branch sales",
+              "ar": "نقطة البيع: مسح الباركود أو SKU، وربط العميل برقم الموبايل، وكوبون خصم، ودفع نقدي أو بالبطاقة، ومبيعات اليوم للفرع"
             }
           },
           {
@@ -238,8 +238,8 @@ export function createSeed(): Content {
           {
             "src": "/images/projects/shams/dashboard-roles.webp",
             "caption": {
-              "en": "Roles and permissions: system roles and custom roles",
-              "ar": "الأدوار والصلاحيات: أدوار جاهزة وأدوار مخصصة"
+              "en": "Roles: built-in roles such as owner, sales, accountant, inventory and branch manager, each with its permission and staff count",
+              "ar": "الأدوار: أدوار جاهزة مثل المالك والمبيعات والمحاسب والمخزون ومدير الفرع، ولكل دور عدد صلاحياته وموظفيه"
             }
           }
         ],
@@ -1099,36 +1099,36 @@ export function createSeed(): Content {
           {
             "src": "/images/projects/basaer/dashboard-appointments.webp",
             "caption": {
-              "en": "Appointments list with status and booking reference",
-              "ar": "قائمة المواعيد بالحالة ورقم الحجز"
+              "en": "Appointments: booking reference, patient, doctor, service and status, with upcoming and today tabs and phone or walk-in booking",
+              "ar": "المواعيد: رقم الحجز والمريض والطبيب والخدمة والحالة، مع تبويب القادمة واليوم وإضافة موعد بالهاتف أو حضوري"
             }
           },
           {
             "src": "/images/projects/basaer/dashboard-calendar.webp",
             "caption": {
-              "en": "Calendar view of booked appointments",
-              "ar": "عرض التقويم للمواعيد المحجوزة"
+              "en": "Calendar: weekly view of appointments with a filter per doctor and colour-coded status",
+              "ar": "التقويم: عرض أسبوعي للمواعيد مع فلتر لكل طبيب وحالة ملوّنة"
             }
           },
           {
             "src": "/images/projects/basaer/dashboard-doctors.webp",
             "caption": {
-              "en": "Doctors management",
-              "ar": "إدارة الأطباء"
+              "en": "Doctors: fee, number of services, weekly schedule and publish status for each doctor",
+              "ar": "الأطباء: سعر الكشف وعدد الخدمات وجدول العمل الأسبوعي وحالة النشر لكل طبيب"
             }
           },
           {
             "src": "/images/projects/basaer/dashboard-patients.webp",
             "caption": {
-              "en": "Patient records",
-              "ar": "سجلات المرضى"
+              "en": "Patients: search by name or mobile, with appointment count and registration date",
+              "ar": "المرضى: بحث بالاسم أو الموبايل، مع عدد المواعيد وتاريخ التسجيل"
             }
           },
           {
             "src": "/images/projects/basaer/dashboard-roles.webp",
             "caption": {
-              "en": "Staff roles and permissions",
-              "ar": "أدوار الموظفين وصلاحياتهم"
+              "en": "Roles: roles such as doctor, reception and accountant, and a form to create a role with permissions per section",
+              "ar": "الأدوار: أدوار مثل الطبيب والاستقبال والمحاسب، ونموذج لإنشاء دور بصلاحيات لكل قسم"
             }
           }
         ],
@@ -1355,36 +1355,36 @@ export function createSeed(): Content {
           {
             "src": "/images/projects/portfolio/dashboard-overview.webp",
             "caption": {
-              "en": "Admin overview of the site content",
-              "ar": "نظرة عامة على محتوى الموقع في لوحة الإدارة"
+              "en": "Overview: counts of projects, services, messages and visitors, a page-view chart and quick actions",
+              "ar": "نظرة عامة: عدد المشاريع والخدمات والرسائل والزوار، ورسم لمشاهدات الصفحات، وإجراءات سريعة"
             }
           },
           {
             "src": "/images/projects/portfolio/dashboard-projects.webp",
             "caption": {
-              "en": "Projects editor with Arabic and English fields",
-              "ar": "محرر المشاريع بحقول عربية وإنجليزية"
+              "en": "Projects: search and filter, publish status, reorder, edit, hide or delete each project",
+              "ar": "المشاريع: بحث وفلترة وحالة النشر، وترتيب وتعديل وإخفاء أو حذف كل مشروع"
             }
           },
           {
             "src": "/images/projects/portfolio/dashboard-hero.webp",
             "caption": {
-              "en": "Home page hero editor",
-              "ar": "محرر واجهة الصفحة الرئيسية"
+              "en": "Home hero editor: Arabic and English fields with character limits, call-to-action buttons and a preview",
+              "ar": "محرر واجهة الرئيسية: حقول عربية وإنجليزية بحد للحروف، وأزرار الدعوة لإجراء، ومعاينة"
             }
           },
           {
             "src": "/images/projects/portfolio/dashboard-seo.webp",
             "caption": {
-              "en": "SEO settings: titles and descriptions",
-              "ar": "إعدادات SEO: العناوين والأوصاف"
+              "en": "SEO: Arabic and English title, description and keywords, X handle and a 1200x630 share image",
+              "ar": "تحسين محركات البحث: العنوان والوصف والكلمات المفتاحية بالعربي والإنجليزي، وحساب X، وصورة مشاركة 1200x630"
             }
           },
           {
             "src": "/images/projects/portfolio/dashboard-media.webp",
             "caption": {
-              "en": "Media library stored on Cloudflare R2",
-              "ar": "مكتبة الوسائط على Cloudflare R2"
+              "en": "Media library: drag-and-drop upload to Cloudflare R2, with copy link and delete for each file",
+              "ar": "مكتبة الوسائط: رفع بالسحب والإفلات على Cloudflare R2، مع نسخ الرابط والحذف لكل ملف"
             }
           }
         ],

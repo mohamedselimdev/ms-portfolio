@@ -51,7 +51,7 @@ export function Header({ nav, logo, name, role }: HeaderProps) {
       <div
         className={cn(
           "container-x flex h-16 items-center justify-between gap-3 rounded-2xl border transition-colors duration-300 lg:h-[4.75rem]",
-          scrolled || open ? "border-line-strong bg-bg/85 shadow-[0_10px_40px_-20px_rgba(0,0,0,.8)] backdrop-blur-xl" : "border-line bg-bg/40 backdrop-blur-md",
+          scrolled || open ? "border-line-strong bg-bg/95 shadow-[0_10px_40px_-20px_rgba(0,0,0,.8)] lg:bg-bg/85 lg:backdrop-blur-xl" : "border-line bg-bg/80 lg:bg-bg/40 lg:backdrop-blur-md",
         )}
       >
         <Logo locale={locale} src={logo} name={name} role={role} />

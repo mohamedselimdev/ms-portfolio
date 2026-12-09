@@ -16,7 +16,7 @@ export function createSeed(): Content {
       role: l("Full-Stack Web Developer", "مطوّر ويب متكامل"),
       logo: "/images/brand/logo.svg",
       email: "Mohamedosamaegy1@gmail.com",
-      whatsapp: "",
+      whatsapp: "+201023118412",
       phone: "",
       linkedin: "https://www.linkedin.com/in/mohamed-selim-249109239",
       github: "https://github.com/mohamedselimdev",

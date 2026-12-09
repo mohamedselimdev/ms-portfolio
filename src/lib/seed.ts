@@ -2093,7 +2093,8 @@ export function createSeed(): Content {
       { ...base("nav-about", 2), key: "about", href: "/about", label: l("About", "من أنا") },
       { ...base("nav-projects", 3), key: "projects", href: "/projects", label: l("Projects", "المشاريع") },
       { ...base("nav-services", 4), key: "services", href: "/services", label: l("Services", "الخدمات") },
-      { ...base("nav-contact", 5), key: "contact", href: "/contact", label: l("Contact", "تواصل") },
+      { ...base("nav-pricing", 5), key: "pricing", href: "/pricing", label: l("Pricing", "الأسعار") },
+      { ...base("nav-contact", 6), key: "contact", href: "/contact", label: l("Contact", "تواصل") },
     ],
 
     socials: [

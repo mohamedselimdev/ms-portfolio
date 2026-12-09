@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await getContent();
   if (!content.settings.siteVisible) return [];
   const base = siteUrl();
-  const paths = ["", "/about", "/projects", "/services", "/contact"];
+  const paths = ["", "/about", "/projects", "/services", "/pricing", "/contact"];
   const projects = content.projects.filter((p) => p.status === "published");
   // One entry per language, each listing both versions as hreflang alternates.
   const photos = [`${base}/images/profile/mohamed-selim-web-developer.png`, ...PHOTOS.map((ph) => `${base}${ph.src}`), `${base}/images/brand/logo.svg`];

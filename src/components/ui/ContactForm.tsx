@@ -8,6 +8,7 @@ import { useI18n } from "@/i18n/client";
 import { format } from "@/i18n/config";
 import { INQUIRY_LIMITS, validateInquiry, type FieldError, type InquiryInput } from "@/lib/validation";
 import { cn } from "@/lib/utils";
+import { ESTIMATE_STORAGE_KEY } from "@/lib/pricing";
 
 type Field = keyof InquiryInput;
 
@@ -33,6 +34,20 @@ export function ContactForm({ services, turnstileSiteKey = "" }: { services: str
   const turnstileRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
   const [turnstileReady, setTurnstileReady] = useState(false);
+
+  // Prefill the message once with a summary handed over by the pricing calculator.
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(ESTIMATE_STORAGE_KEY);
+      if (!saved || !messageRef.current) return;
+      sessionStorage.removeItem(ESTIMATE_STORAGE_KEY);
+      messageRef.current.value = saved.slice(0, INQUIRY_LIMITS.message);
+      setLength(messageRef.current.value.length);
+    } catch {
+      // Storage blocked: leave the message empty.
+    }
+  }, []);
 
   const startRef = useRef(0);
   useEffect(() => {
@@ -214,6 +229,7 @@ export function ContactForm({ services, turnstileSiteKey = "" }: { services: str
           {t.contact.message}
         </Label>
         <textarea
+          ref={messageRef}
           id="message"
           name="message"
           rows={6}

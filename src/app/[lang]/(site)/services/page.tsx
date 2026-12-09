@@ -164,6 +164,11 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
               </article>
             ))}
           </div>
+          <p className="mt-8 text-center text-sm text-muted">
+            <Link href={`/${lang}/pricing`} className="font-semibold text-accent hover:underline">
+              {lang === "ar" ? "احسب تكلفة مشروعك بالتفصيل" : "Get a detailed estimate for your project"}
+            </Link>
+          </p>
         </section>
       )}
 

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { CheckCircle2 } from "lucide-react";
 import { getMessages } from "@/i18n";
 import { isLocale } from "@/i18n/config";
 import { pageMeta } from "@/lib/metadata";
@@ -12,11 +13,31 @@ const text = {
     eyebrow: "Pricing",
     title: "Estimate your project cost",
     subtitle: "Pick your project type, pages and features to get an instant price range and timeline.",
+    cloudTitle: "Why an online system beats a local one",
+    cloudIntro: "Every system I build runs on a server, with or without a public website. Compared with a program installed on one computer:",
+    cloud: [
+      "Your data is backed up on the server, so a broken or stolen computer loses nothing.",
+      "Open it from any device: the shop computer, your phone or home.",
+      "All branches and staff see the same numbers instantly, with no files to move.",
+      "Updates reach everyone at once, with no install on each machine.",
+      "Each employee gets their own permissions, and every action is logged.",
+      "No server or powerful computer needed on site.",
+    ],
   },
   ar: {
     eyebrow: "الأسعار",
     title: "احسب تكلفة مشروعك",
     subtitle: "اختر نوع المشروع وعدد الصفحات والمميزات لتحصل على سعر تقريبي ومدة تنفيذ فورًا.",
+    cloudTitle: "ليه النظام على السيرفر أفضل من النظام المحلي؟",
+    cloudIntro: "كل نظام بعمله بيشتغل على سيرفر، سواء معاه موقع أو من غيره. مقارنةً ببرنامج متسطّب على جهاز واحد:",
+    cloud: [
+      "بياناتك محفوظة على السيرفر بنسخ احتياطية، فلو الجهاز باظ أو اتسرق مش هتخسر حاجة.",
+      "تفتحه من أي جهاز: كمبيوتر المحل أو موبايلك أو من البيت.",
+      "كل الفروع والموظفين شايفين نفس الأرقام لحظيًا، من غير نقل ملفات.",
+      "التحديثات بتوصل للكل مرة واحدة، من غير تسطيب على كل جهاز.",
+      "كل موظف ليه صلاحيات خاصة بيه، وكل عملية متسجلة.",
+      "مش محتاج سيرفر أو جهاز قوي في مكانك.",
+    ],
   },
 };
 
@@ -38,6 +59,20 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
       <section className="container-x pt-28 pb-14 sm:pt-32 sm:pb-20" aria-labelledby="pricing-title">
         <SectionHeading as="h1" eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} id="pricing-title" className="mb-10" />
         <PriceCalculator />
+      </section>
+      <section className="container-x pb-16" aria-labelledby="cloud-title">
+        <div className="card p-6 sm:p-8">
+          <h2 id="cloud-title" className="text-xl font-bold sm:text-2xl">{c.cloudTitle}</h2>
+          <p className="mt-2 text-muted">{c.cloudIntro}</p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {c.cloud.map((item) => (
+              <li key={item} className="flex gap-2">
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
       <CtaBanner content={content} locale={lang} t={t} />
     </>

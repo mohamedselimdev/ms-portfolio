@@ -368,8 +368,74 @@ img {
   0% { transform: scale(1); opacity: 0.55; }
   80%, 100% { transform: scale(1.6); opacity: 0; }
 }
+/* Chat bubble: typing dots, then the text types in, holds, fades out, repeats. */
+.wa-bubble {
+  position: absolute;
+  inset-inline-end: calc(100% + 12px);
+  top: 50%;
+  display: grid;
+  white-space: nowrap;
+  pointer-events: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: 14px;
+  background: #fff;
+  color: #0b0b0b;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  transform: translateY(-50%);
+  opacity: 0;
+  animation: wa-bubble 9s ease-in-out infinite;
+}
+.wa-bubble::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 100%;
+  margin-top: -6px;
+  border: 6px solid transparent;
+  border-inline-start-color: #fff;
+}
+.wa-dots,
+.wa-text { grid-area: 1 / 1; align-self: center; }
+.wa-dots { display: flex; gap: 4px; animation: wa-dots 9s linear infinite; }
+.wa-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #15803d;
+  animation: wa-dot 0.9s ease-in-out infinite;
+}
+.wa-dots i:nth-child(2) { animation-delay: 0.15s; }
+.wa-dots i:nth-child(3) { animation-delay: 0.3s; }
+.wa-text { clip-path: inset(0 100% 0 0); animation: wa-type 9s infinite; }
+[dir="rtl"] .wa-text { clip-path: inset(0 0 0 100%); animation-name: wa-type-rtl; }
+@keyframes wa-bubble {
+  0%, 4% { opacity: 0; transform: translateY(-50%) scale(0.85); }
+  9%, 72% { opacity: 1; transform: translateY(-50%) scale(1); }
+  78%, 100% { opacity: 0; transform: translateY(-50%) scale(0.85); }
+}
+@keyframes wa-dots {
+  0%, 26% { opacity: 1; }
+  27%, 100% { opacity: 0; }
+}
+@keyframes wa-dot {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+@keyframes wa-type {
+  0%, 27% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(9, end); }
+  42%, 100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes wa-type-rtl {
+  0%, 27% { clip-path: inset(0 0 0 100%); animation-timing-function: steps(9, end); }
+  42%, 100% { clip-path: inset(0 0 0 0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .wa-float::before { animation: none; opacity: 0; }
+  .wa-bubble { animation: none; opacity: 1; }
+  .wa-dots { display: none; }
+  .wa-text, [dir="rtl"] .wa-text { animation: none; clip-path: none; }
 }
 
 @keyframes pulse-dot {

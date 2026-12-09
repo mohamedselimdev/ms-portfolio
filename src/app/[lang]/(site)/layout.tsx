@@ -57,6 +57,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
         instagram={settings.instagram}
         whatsappLabel={t.contact.whatsappLabel}
         instagramLabel={t.contact.instagramLabel}
+        bubble={lang === "ar" ? "تواصل الآن" : "Chat now"}
         greeting={lang === "ar" ? "أهلًا محمد، عايز أتكلم معاك عن مشروع." : "Hi Mohamed, I'd like to talk about a project."}
       />
       <RevealObserver />

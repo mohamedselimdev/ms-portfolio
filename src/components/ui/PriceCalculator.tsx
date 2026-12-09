@@ -38,8 +38,8 @@ const copy = {
     cta: "Discuss this estimate",
     notes: [
       "This is an estimate. The final quote comes after a short call about your details.",
-      "Domain and hosting are paid separately, usually a few dollars a year.",
-      "Prices are in US dollars.",
+      "Domain and server costs are separate, usually a few hundred pounds a year.",
+      "Prices are in Egyptian pounds (EGP).",
     ],
     message: "Hi, I used the pricing calculator on your site:",
   },
@@ -60,14 +60,14 @@ const copy = {
     cta: "ناقش هذا التقدير معي",
     notes: [
       "هذا سعر تقريبي، ويُحدَّد السعر النهائي بعد مكالمة قصيرة حول تفاصيل مشروعك.",
-      "تكلفة النطاق والاستضافة منفصلة، وغالبًا لا تتجاوز بضعة دولارات سنويًا.",
-      "الأسعار بالدولار الأمريكي.",
+      "تكلفة الدومين والسيرفر منفصلة، وغالبًا بضع مئات من الجنيهات سنويًا.",
+      "الأسعار بالجنيه المصري.",
     ],
     message: "مرحبًا، استخدمت حاسبة الأسعار على موقعك:",
   },
 };
 
-const usd = (n: number) => (n < 0 ? "−" : "") + `$${Math.abs(n).toLocaleString("en-US")}`;
+const usd = (n: number) => (n < 0 ? "−" : "") + `${Math.abs(n).toLocaleString("en-US")} EGP`;
 
 const pill =
   "flex h-full min-h-11 cursor-pointer flex-col justify-center rounded-[calc(var(--radius)*0.6)] border border-line-strong bg-white/[0.02] px-3 py-2 text-sm transition-colors peer-checked:border-primary peer-checked:bg-primary/15 peer-focus-visible:ring-2 peer-focus-visible:ring-accent hover:border-primary/60";

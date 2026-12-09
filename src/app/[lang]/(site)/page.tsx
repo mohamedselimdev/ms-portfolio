@@ -223,6 +223,19 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      <section className="container-x pb-16" aria-labelledby="calc-title">
+        <div className="card flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h2 id="calc-title" className="heading-md text-2xl">{lang === "ar" ? "احسب تكلفة مشروعك بنفسك" : "Estimate your project cost"}</h2>
+            <p className="mt-2 text-muted">{lang === "ar" ? "اختار نوع المشروع والمميزات، وتعرف السعر التقريبي والمدة في أقل من دقيقة." : "Pick the type and features. Get a price range and timeline in under a minute."}</p>
+          </div>
+          <Link href={`/${lang}/pricing`} className="btn btn-primary shrink-0 px-6">
+            {lang === "ar" ? "ابدأ الحساب" : "Start estimate"}
+            <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       <CtaBanner content={content} locale={lang} t={t} />
     </>
   );

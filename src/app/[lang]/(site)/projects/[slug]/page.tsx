@@ -84,7 +84,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
       <header className="relative isolate overflow-hidden">
         <div aria-hidden="true" className="grid-bg absolute inset-0 -z-10 opacity-70" />
-        <div aria-hidden="true" className="absolute -top-40 end-0 -z-10 size-[32rem] rounded-full bg-primary/20 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 end-0 -z-10 size-[32rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_20%,transparent),transparent)]" />
         <div className="container-x grid items-center gap-10 pt-8 pb-12 lg:grid-cols-[1fr_1.1fr]">
           <div className="flex flex-col gap-5">
             <Link href={`/${lang}/projects`} className="inline-flex items-center gap-2 self-start text-sm text-muted hover:text-fg">

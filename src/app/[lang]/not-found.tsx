@@ -10,7 +10,7 @@ export default function NotFound() {
     <main className="relative isolate grid min-h-dvh place-items-center overflow-hidden px-4 py-16 text-center">
       <title>{t.meta.notFoundTitle}</title>
       <div aria-hidden="true" className="grid-bg absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="absolute top-1/3 left-1/2 -z-10 size-[28rem] -translate-x-1/2 rounded-full bg-primary/25 blur-[120px]" />
+      <div aria-hidden="true" className="absolute top-1/3 left-1/2 -z-10 size-[28rem] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_25%,transparent),transparent)]" />
       <div className="flex max-w-lg flex-col items-center gap-5">
         {/* eslint-disable-next-line @next/next/no-img-element -- static brand SVG */}
         <img src="/images/brand/logo.svg" alt="" className="h-12 w-auto" />

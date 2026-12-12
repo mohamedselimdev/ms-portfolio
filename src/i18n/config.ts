@@ -12,8 +12,10 @@ export const isLocale = (value: string | undefined | null): value is Locale =>
 export const dirOf = (locale: Locale) => (locale === "ar" ? "rtl" : "ltr");
 
 /** Pick the value for a locale, falling back to the other language when empty. */
-export function tl(value: L | undefined | null, locale: Locale): string {
+/** Also accepts a plain string (legacy single-language values). */
+export function tl(value: L | string | undefined | null, locale: Locale): string {
   if (!value) return "";
+  if (typeof value === "string") return value;
   return value[locale]?.trim() ? value[locale] : value[locale === "ar" ? "en" : "ar"] || "";
 }
 

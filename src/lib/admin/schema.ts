@@ -230,8 +230,8 @@ export const SECTIONS: Section[] = [
     subtitleField: "company",
     imageField: "avatar",
     fields: [
-      { name: "name", type: "text", required: true, max: 80 },
-      { name: "company", type: "text", max: 80 },
+      { name: "name", type: "ltext", required: true, max: 80 },
+      { name: "company", type: "ltext", max: 80 },
       { name: "role", type: "ltext", max: 80 },
       { name: "rating", type: "number", min: 1, max: 5, required: true },
       { name: "projectSlug", type: "select", optionsFrom: "projects" },

@@ -168,9 +168,9 @@ export interface Faq extends BaseItem {
 }
 
 export interface Testimonial extends BaseItem {
-  name: string;
+  name: L;
   role: L;
-  company: string;
+  company: L;
   quote: L;
   rating: number;
   avatar: string;

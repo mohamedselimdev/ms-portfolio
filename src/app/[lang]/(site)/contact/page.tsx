@@ -79,7 +79,6 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
       <section className="container-x grid grid-cols-1 gap-5 pb-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]" aria-labelledby="form-title">
         <div className="card p-5 sm:p-8" data-reveal>
-          <p className="eyebrow mb-3">{t.contact.formEyebrow}</p>
           <h2 id="form-title" className="heading-lg">
             {t.contact.formTitle}
           </h2>

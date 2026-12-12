@@ -166,7 +166,6 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
       {hasText(project.overview) && (
         <section className="container-x pt-14" aria-labelledby="overview-title">
           <div className="max-w-3xl" data-reveal>
-            <p className="eyebrow mb-3">{t.projects.overview}</p>
             <h2 id="overview-title" className="sr-only">
               {t.projects.overview}
             </h2>
@@ -317,7 +316,6 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
       <section className="container-x py-14">
         <div className="card glow-ring flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" data-reveal>
           <div>
-            <p className="eyebrow mb-2">{next ? t.projects.nextProject : t.home.ctaEyebrow}</p>
             <h2 className="heading-md text-2xl">{next ? tl(next.title, lang) : <Highlight text={tl(content.pages.ctaTitle, lang)} />}</h2>
           </div>
           {next ? (

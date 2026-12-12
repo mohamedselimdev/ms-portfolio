@@ -14,7 +14,6 @@ export function CtaBanner({ content, locale, t }: { content: Content; locale: Lo
         <div aria-hidden="true" className="pointer-events-none absolute -top-24 end-0 size-80 rounded-full bg-primary/25 blur-3xl" />
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <p className="eyebrow mb-3">{t.home.ctaEyebrow}</p>
             <h2 id="cta-title" className="heading-lg">
               <Highlight text={tl(pages.ctaTitle, locale)} />
             </h2>

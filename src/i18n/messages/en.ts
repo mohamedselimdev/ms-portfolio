@@ -34,9 +34,8 @@ const en = {
   },
   home: {
     featuredEyebrow: "Featured work",
-    featuredSubtitle: "A showcase of real projects, built with performance, clean code and great user experience.",
-    servicesEyebrow: "What I do",
-    servicesTitle: "Services",
+    featuredSubtitle: "Live projects for real clients: stores, clinics and business systems.",
+    testimonialsTitle: "What clients say",
     aboutEyebrow: "About me",
     moreAboutMe: "More About Me",
     ctaEyebrow: "Let's build together",

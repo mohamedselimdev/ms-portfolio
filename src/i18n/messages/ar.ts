@@ -36,9 +36,8 @@ const ar: Messages = {
   },
   home: {
     featuredEyebrow: "أعمال مميزة",
-    featuredSubtitle: "مجموعة من المشاريع الحقيقية المبنية بأداء عالٍ وكود نظيف وتجربة مستخدم رائعة.",
-    servicesEyebrow: "ماذا أقدّم",
-    servicesTitle: "الخدمات",
+    featuredSubtitle: "مشاريع تعمل لعملاء حقيقيين: متاجر وعيادات وأنظمة إدارة.",
+    testimonialsTitle: "آراء العملاء",
     aboutEyebrow: "من أنا",
     moreAboutMe: "المزيد عني",
     ctaEyebrow: "لنبنِ معًا",

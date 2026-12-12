@@ -203,7 +203,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <Image src={about.image} alt={tl(settings.siteName, lang)} fill sizes="(min-width: 1024px) 26vw, 320px" className="object-cover object-top" />
           </div>
           <div>
-            <p className="eyebrow mb-3">{t.home.aboutEyebrow}</p>
             <h2 id="about-title" className="heading-lg">
               {tl(about.title, lang)} <span className="text-highlight">{tl(about.highlight, lang)}</span>
             </h2>

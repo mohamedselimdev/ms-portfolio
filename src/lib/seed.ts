@@ -101,7 +101,7 @@ export function createSeed(): Content {
         "Modern, high-performance web solutions tailored to your business goals — from polished frontends to solid backends.",
         "حلول ويب حديثة وعالية الأداء مصممة لأهداف عملك — من واجهات أمامية مصقولة إلى أنظمة خلفية متينة.",
       ),
-      contactTitle: l("Turn your idea into a *powerful digital product*", "حوّل فكرتك إلى *منتج رقمي قوي*"),
+      contactTitle: l("Tell me about your *project*", "احكيلي عن *مشروعك*"),
       contactSubtitle: l(
         "Looking for a reliable full-stack developer for your website, web app or online store? Tell me about your project and let's make it happen.",
         "تبحث عن مطوّر ويب متكامل موثوق لموقعك أو تطبيقك أو متجرك الإلكتروني؟ أخبرني عن مشروعك ولنحوّله إلى واقع.",
@@ -2112,7 +2112,7 @@ export function createSeed(): Content {
       {
         ...base("svc-ui", 4),
         title: l("UI Implementation", "تنفيذ الواجهات"),
-        description: l("Pixel-perfect implementation from Figma designs with smooth interactions.", "تنفيذ دقيق لتصاميم Figma مع تفاعلات سلسة."),
+        description: l("Figma designs turned into responsive pages that match the mockups on phones and desktops.", "تحويل تصاميم Figma إلى صفحات متجاوبة تطابق التصميم على الموبايل والكمبيوتر."),
         icon: "layout-grid",
         features: l(
           "Figma to responsive code\nClean, semantic markup\nAccessible components\nCross-browser compatibility",
@@ -2122,7 +2122,7 @@ export function createSeed(): Content {
       {
         ...base("svc-backend", 5),
         title: l("Backend & API Development", "تطوير الأنظمة الخلفية والواجهات البرمجية"),
-        description: l("Robust backends, REST APIs and database design for scalable applications.", "أنظمة خلفية متينة وواجهات REST وتصميم قواعد بيانات لتطبيقات قابلة للتوسع."),
+        description: l("Backends, REST APIs and database design for apps that have to handle real orders and bookings.", "أنظمة خلفية وواجهات REST وتصميم قواعد بيانات لتطبيقات تتعامل مع طلبات وحجوزات حقيقية."),
         icon: "database",
         features: l(
           "RESTful API development\nDatabase design & optimization\nAuthentication & authorization\nSecure, scalable architecture",

@@ -92,7 +92,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <section className="container-x grid gap-10 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr]" aria-labelledby="story-title">
         <div data-reveal>
           <EducationCard about={about} locale={lang} title={t.about.educationTitle} graduated={t.about.graduated} />
-          <p className="eyebrow mt-10 mb-3">{t.about.storyEyebrow}</p>
           <h2 id="story-title" className="heading-lg">
             {t.about.storyTitle}
           </h2>

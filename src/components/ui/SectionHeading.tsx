@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 import { Highlight } from "./Highlight";
 
 export function SectionHeading({
-  eyebrow,
   title,
   highlight,
   subtitle,
@@ -25,7 +24,6 @@ export function SectionHeading({
   return (
     <div className={cn("flex flex-col gap-5 md:flex-row md:items-end md:justify-between", className)} data-reveal>
       <div className="max-w-2xl">
-        {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
         <Tag id={id} className={size === "xl" ? "heading-xl" : "heading-lg"}>
           <Highlight text={title} /> {highlight && <span className="text-highlight">{highlight}</span>}
         </Tag>

@@ -32,7 +32,7 @@ export function ProjectCard({ project, category, locale, t, priority }: { projec
           </Link>
         </h3>
         <p className="line-clamp-3 text-sm leading-relaxed text-muted">{tl(project.summary, locale)}</p>
-        <SiteLink url={project.liveUrl} className="self-start text-xs" />
+        <SiteLink url={project.liveUrl} className="-my-2 inline-flex min-h-11 items-center self-start text-xs" />
         <TechChips stack={project.stack} max={4} className="mt-auto pt-1" />
         <div className="flex flex-wrap gap-2 pt-2">
           {project.liveUrl && (

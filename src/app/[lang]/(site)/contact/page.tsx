@@ -5,7 +5,7 @@ import { getMessages } from "@/i18n";
 import { isLocale, tl } from "@/i18n/config";
 import { getSiteContent, published } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
-import { whatsappLink } from "@/lib/utils";
+import { siteUrl, whatsappLink } from "@/lib/utils";
 import { readEnv } from "@/lib/env";
 import { GithubIcon, Icon, LinkedinIcon, SocialIcon, WhatsappIcon } from "@/components/icons";
 import { PageHero } from "@/components/ui/PageHero";
@@ -14,6 +14,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { FaqList } from "@/components/ui/Faq";
 import { StatsBar } from "@/components/ui/StatsBar";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">) {
   const { lang } = await params;
@@ -53,6 +54,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", "@id": `${siteUrl()}/${lang}/contact`, url: `${siteUrl()}/${lang}/contact`, name: tl(content.pages.contactTitle, lang).replace(/\*/g, ""), inLanguage: lang }} />
       <PageHero
         badge={t.contact.eyebrow}
         title={tl(content.pages.contactTitle, lang)}

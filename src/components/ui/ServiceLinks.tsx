@@ -41,7 +41,7 @@ export function ServiceLinks({ locale, exclude, headingId = "specialties-title" 
       {!exclude && (
         <p className="mt-6 flex items-center gap-2 text-sm text-muted">
           <MapPin className="size-4 shrink-0 text-accent" aria-hidden="true" />
-          {ar ? "من عملائي محل وعيادة في مدينة 6 أكتوبر، والشغل عن بُعد مع أي مدينة في مصر." : "Recent clients include a shop and a clinic in 6th of October City, and I work remotely with any city in Egypt."}
+          {ar ? "من عملائي محل وعيادة في مدينة 6 أكتوبر، وبشتغل عن بُعد مع عملاء في أي مكان، جوه مصر أو برّاها." : "Recent clients include a shop and a clinic in 6th of October City, and I work remotely with clients anywhere, in Egypt or worldwide."}
         </p>
       )}
     </section>

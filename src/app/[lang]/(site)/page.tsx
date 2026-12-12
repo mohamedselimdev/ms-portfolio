@@ -162,8 +162,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             }
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((p, i) => (
-              <ProjectCard key={p.id} project={p} category={categories.find((c) => c.slug === p.category)} locale={lang} t={t} priority={i === 0} />
+            {featured.map((p) => (
+              <ProjectCard key={p.id} project={p} category={categories.find((c) => c.slug === p.category)} locale={lang} t={t} />
             ))}
           </div>
         </section>

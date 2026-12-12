@@ -13,12 +13,14 @@ import { ProjectCover } from "@/components/ui/ProjectCover";
 import { ProjectsExplorer } from "@/components/ui/ProjectsExplorer";
 import { TechChips } from "@/components/ui/TechChips";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { siteUrl } from "@/lib/utils";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/projects">) {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { pages } = await getSiteContent();
-  return pageMeta(lang, "/projects", tl(pages.projectsTitle, lang), tl(pages.projectsSubtitle, lang));
+  return pageMeta(lang, "/projects", tl(pages.projectsTitle, lang), `${tl(pages.projectsSubtitle, lang)} ${lang === "ar" ? "أنظمة إدارة ومتاجر ومواقع شركات وعيادات من أعمال محمد سليم." : "Management systems, online stores, clinic and company websites by Mohamed Selim."}`);
 }
 
 export default async function ProjectsPage({ params }: PageProps<"/[lang]/projects">) {
@@ -33,6 +35,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
 
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: "Projects", itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${siteUrl()}/${lang}/projects/${p.slug}`, name: tl(p.title, lang) })) }} />
       <PageHero
         compact
         badge={t.projects.eyebrow}

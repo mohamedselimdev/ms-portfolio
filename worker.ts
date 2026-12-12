@@ -1,0 +1,39 @@
+// Wraps the OpenNext worker with a short edge cache for public GET pages.
+import openNext from "./.open-next/worker.js";
+export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "./.open-next/worker.js";
+
+const PUBLIC_PAGE = /^\/(en|ar)(\/(about|contact|pricing|services|projects)(\/[a-z0-9-]+)?)?\/?$/;
+const TTL_SECONDS = 60; // shortcut: CMS edits show up within a minute, purge on edit if that is too slow.
+
+type Handler = { fetch(request: Request, env: unknown, ctx: ExecutionContext): Promise<Response> };
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const cacheable =
+      request.method === "GET" &&
+      PUBLIC_PAGE.test(url.pathname) &&
+      !(request.headers.get("cookie") ?? "").includes("ms_session=");
+    if (!cacheable) return (openNext as Handler).fetch(request, env, ctx);
+
+    const cache = (caches as unknown as { default: Cache }).default;
+    const key = new Request(`${url.origin}${url.pathname}`, { method: "GET" });
+    const hit = await cache.match(key);
+    if (hit) {
+      const res = new Response(hit.body, hit);
+      res.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+      res.headers.set("x-edge-cache", "HIT");
+      return res;
+    }
+
+    const res = await (openNext as Handler).fetch(request, env, ctx);
+    if (res.status !== 200 || res.headers.has("set-cookie")) return res;
+    const stored = new Response(res.clone().body, res);
+    stored.headers.set("Cache-Control", `public, max-age=0, s-maxage=${TTL_SECONDS}`);
+    ctx.waitUntil(cache.put(key, stored));
+    const out = new Response(res.body, res);
+    out.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+    out.headers.set("x-edge-cache", "MISS");
+    return out;
+  },
+} satisfies Handler;

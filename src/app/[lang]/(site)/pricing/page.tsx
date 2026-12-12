@@ -7,12 +7,15 @@ import { getSiteContent } from "@/lib/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PriceCalculator } from "@/components/ui/PriceCalculator";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { siteUrl } from "@/lib/utils";
 
 const text = {
   en: {
     eyebrow: "Pricing",
     title: "Estimate your project cost",
     subtitle: "Pick your project type, pages and features to get an instant price range and timeline.",
+    meta: "Estimate the cost and timeline of your website, online store or business system in EGP. Pick the project type, pages and features to get an instant price range from a freelance developer in Egypt.",
     cloudTitle: "Why an online system beats a local one",
     cloudIntro: "Every system I build runs on a server, with or without a public website. Compared with a program installed on one computer:",
     cloud: [
@@ -28,6 +31,7 @@ const text = {
     eyebrow: "الأسعار",
     title: "احسب تكلفة مشروعك",
     subtitle: "اختر نوع المشروع وعدد الصفحات والمميزات لتحصل على سعر تقريبي ومدة تنفيذ فورًا.",
+    meta: "احسب تكلفة موقعك أو متجرك الإلكتروني أو نظام شركتك بالجنيه المصري. اختر نوع المشروع والصفحات والمميزات لتحصل على سعر تقريبي ومدة تنفيذ فورًا من مطوّر ويب مستقل في مصر.",
     cloudTitle: "ليه النظام على السيرفر أفضل من النظام المحلي؟",
     cloudIntro: "كل نظام بعمله بيشتغل على سيرفر، سواء معاه موقع أو من غيره. مقارنةً ببرنامج متسطّب على جهاز واحد:",
     cloud: [
@@ -44,7 +48,7 @@ const text = {
 export async function generateMetadata({ params }: PageProps<"/[lang]/pricing">) {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  return pageMeta(lang, "/pricing", text[lang].title, text[lang].subtitle);
+  return pageMeta(lang, "/pricing", text[lang].title, text[lang].meta);
 }
 
 export default async function PricingPage({ params }: PageProps<"/[lang]/pricing">) {
@@ -56,6 +60,7 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
 
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": `${siteUrl()}/${lang}/pricing`, url: `${siteUrl()}/${lang}/pricing`, name: c.title, description: c.meta, inLanguage: lang }} />
       <section className="container-x pt-28 pb-14 sm:pt-32 sm:pb-20" aria-labelledby="pricing-title">
         <SectionHeading as="h1" eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} id="pricing-title" className="mb-10" />
         <PriceCalculator />

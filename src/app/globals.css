@@ -190,6 +190,15 @@ img {
     min-width: 2.5rem;
     padding: 0.5rem;
   }
+  @media (pointer: coarse) {
+    .btn-sm,
+    .btn-icon {
+      min-height: 2.75rem;
+    }
+    .btn-icon {
+      min-width: 2.75rem;
+    }
+  }
 
   .icon-tile {
     display: grid;

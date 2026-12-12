@@ -27,6 +27,6 @@ export function areaServedLd() {
 /** One readable sentence naming the areas, for visible copy. */
 export function areasSentence(lang: Locale): string {
   return lang === "ar"
-    ? "أعمل مع الشركات والمحلات وروّاد الأعمال في القاهرة والجيزة و6 أكتوبر والشيخ زايد وكل محافظات مصر، عن بُعد عبر واتساب والمكالمات والاجتماعات أونلاين، ومع عملاء من خارج مصر أيضًا."
-    : "I work with companies, shops and founders in Cairo, Giza, 6th of October City, Sheikh Zayed and the rest of Egypt, remotely over WhatsApp, calls and online meetings, and with clients outside Egypt too.";
+    ? "أعمل مع الشركات والمحلات وروّاد الأعمال في القاهرة والجيزة و6 أكتوبر والشيخ زايد وكل محافظات مصر، ومع عملاء من أي دولة في العالم، عن بُعد عبر واتساب والمكالمات والاجتماعات أونلاين."
+    : "I work with companies, shops and founders in Cairo, Giza, 6th of October City, Sheikh Zayed and the rest of Egypt, and with clients in any country worldwide, remotely over WhatsApp, calls and online meetings.";
 }

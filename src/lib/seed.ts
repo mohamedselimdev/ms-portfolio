@@ -39,10 +39,10 @@ export function createSeed(): Content {
       glow: 35,
     },
     seo: {
-      title: l("Mohamed Selim | Software Engineer & Full Stack Developer", "محمد سليم | مهندس برمجيات ومطور ويب متكامل"),
+      title: l("Mohamed Selim | Software Engineer & Full-Stack Web Developer in Egypt", "محمد سليم | مهندس برمجيات ومطور ويب ومتاجر إلكترونية في مصر"),
       description: l(
-        "Mohamed Selim is a software engineer specializing in full stack web development, e-commerce platforms, dashboards, and web applications.",
-        "محمد سليم، مهندس برمجيات متخصص في تطوير المواقع والمتاجر الإلكترونية ولوحات التحكم وتطبيقات الويب المتكاملة.",
+        "Software engineer in Egypt building online stores, booking, inventory and sales systems, admin dashboards and websites for businesses in Cairo, Giza and 6th of October.",
+        "مهندس برمجيات ومطور ويب في مصر: متاجر إلكترونية، أنظمة حجز، أنظمة مخزون ومبيعات، لوحات تحكم ومواقع للشركات والمحلات في القاهرة والجيزة و6 أكتوبر.",
       ),
       keywords: l(
         "full-stack developer, freelance web developer, Next.js developer, React developer, e-commerce website, web application, Arabic website, RTL",

@@ -57,16 +57,29 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
   const gallery = project.gallery.filter((g) => g.src).map((g) => ({ src: g.src, caption: tl(g.caption, lang) }));
 
+  const projectUrl = `${siteUrl()}/${lang}/projects/${project.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: title,
-    description: tl(project.summary, lang),
-    url: `${siteUrl()}/${lang}/projects/${project.slug}`,
-    inLanguage: lang,
-    author: { "@type": "Person", name: content.settings.siteName.en },
-    ...(project.image && { image: `${siteUrl()}${project.image}` }),
-    ...(stack.length && { keywords: stack.join(", ") }),
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: title,
+        description: tl(project.summary, lang),
+        url: projectUrl,
+        inLanguage: lang,
+        author: { "@type": "Person", "@id": `${siteUrl()}/#person`, name: content.settings.siteName.en, url: `${siteUrl()}/${lang}` },
+        ...(project.image && { image: `${siteUrl()}${project.image}` }),
+        ...(stack.length && { keywords: stack.join(", ") }),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: lang === "ar" ? "الرئيسية" : "Home", item: `${siteUrl()}/${lang}` },
+          { "@type": "ListItem", position: 2, name: lang === "ar" ? "الأعمال" : "Projects", item: `${siteUrl()}/${lang}/projects` },
+          { "@type": "ListItem", position: 3, name: title, item: projectUrl },
+        ],
+      },
+    ],
   };
 
   return (

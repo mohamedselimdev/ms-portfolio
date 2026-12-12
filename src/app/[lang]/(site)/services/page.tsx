@@ -13,6 +13,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { FaqList } from "@/components/ui/Faq";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { ServiceLinks } from "@/components/ui/ServiceLinks";
+import { areaServedLd } from "@/lib/areas";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services">) {
   const { lang } = await params;
@@ -42,9 +44,10 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
   const servicesLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: `${content.settings.siteName.en} — ${content.settings.role.en}`,
+    "@id": `${siteUrl()}/${lang}/services#business`,
+    name: `${content.settings.siteName.en} - ${content.settings.role.en}`,
     url: `${siteUrl()}/${lang}/services`,
-    areaServed: "Worldwide",
+    areaServed: areaServedLd(),
     alternateName: alternateNames(content.settings.siteName.en),
     founder: { "@id": `${siteUrl()}/#person` },
     makesOffer: packages
@@ -122,6 +125,8 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
           </article>
         </div>
       </section>
+
+      <ServiceLinks locale={lang} />
 
       {packages.length > 0 && (
         <section className="container-x py-10 sm:py-14" aria-labelledby="packages-title">

@@ -3,6 +3,7 @@ import { getContent } from "@/lib/store";
 import { siteUrl } from "@/lib/utils";
 import { LOCALES } from "@/i18n/config";
 import { PHOTOS } from "@/lib/identity";
+import { SERVICE_PAGES } from "@/lib/service-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   return [
     ...paths.flatMap((p) => entry(p, undefined, p === "" ? 1 : 0.8)),
+    ...SERVICE_PAGES.flatMap((s) => entry(`/services/${s.slug}`, undefined, 0.8)),
     ...projects.flatMap((p) =>
       entry(`/projects/${p.slug}`, p.updatedAt, 0.6, [...new Set([p.image, ...p.gallery.map((g) => g.src)].filter(Boolean))].map((src) => `${base}${src}`)),
     ),

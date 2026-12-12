@@ -99,8 +99,7 @@ img {
     position: relative;
     border-radius: var(--radius);
     border: 1px solid var(--line);
-    background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 92%, white 3%), var(--surface));
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6);
+    background: var(--surface);
   }
   .card-hover {
     transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
@@ -108,30 +107,15 @@ img {
   .card-hover:hover {
     border-color: color-mix(in oklab, var(--primary) 45%, transparent);
     transform: translateY(-3px);
-    box-shadow: 0 24px 48px -28px color-mix(in oklab, var(--primary) calc(var(--glow) * 140%), transparent);
   }
 
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 600;
     color: var(--accent);
-  }
-  [dir="rtl"] .eyebrow {
-    letter-spacing: 0;
-    font-size: 0.8rem;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 999px;
-    background: var(--primary);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 25%, transparent);
   }
 
   .pill {
@@ -215,16 +199,12 @@ img {
     height: 3rem;
     border-radius: calc(var(--radius) * 0.75);
     color: var(--accent);
-    background: linear-gradient(160deg, color-mix(in oklab, var(--primary) 26%, transparent), color-mix(in oklab, var(--primary) 8%, transparent));
+    background: color-mix(in oklab, var(--primary) 14%, transparent);
     border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
   }
 
   .text-highlight {
     color: var(--primary);
-    background: linear-gradient(90deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
   }
 
   .heading-xl {
@@ -329,7 +309,7 @@ img {
   }
 
   .glow-ring {
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 40%, transparent), 0 30px 80px -30px color-mix(in oklab, var(--primary) calc(var(--glow) * 200%), transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 40%, transparent);
   }
 
   .grid-bg {
@@ -484,15 +464,14 @@ img {
 }
 
 .hero-glow {
-  border-radius: 9999px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 55%, transparent) 0%, color-mix(in srgb, var(--primary) 18%, transparent) 40%, transparent 68%);
+  display: none;
 }
 
 .hero-bg {
-  background: radial-gradient(60% 70% at 82% 30%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%);
+  background: radial-gradient(60% 70% at 82% 30%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%);
 }
 [dir="rtl"] .hero-bg {
-  background: radial-gradient(60% 70% at 18% 30%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%);
+  background: radial-gradient(60% 70% at 18% 30%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%);
 }
 
 /* Thin monoline handwritten signature. */

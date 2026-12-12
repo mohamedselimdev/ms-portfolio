@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Quote, Star } from "lucide-react";
 import { getMessages } from "@/i18n";
 import { isLocale, tl } from "@/i18n/config";
 import { getSiteContent, published } from "@/lib/content";
@@ -14,7 +14,6 @@ import { TechChips } from "@/components/ui/TechChips";
 import { StatsBar } from "@/components/ui/StatsBar";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { ServiceCard } from "@/components/ui/ServiceCard";
 import { Credential } from "@/components/ui/Credential";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { ServiceLinks } from "@/components/ui/ServiceLinks";
@@ -37,7 +36,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const categories = published(content.categories);
   const projects = published(content.projects);
   const featured = (projects.some((p) => p.featured) ? projects.filter((p) => p.featured) : projects).slice(0, 3);
-  const services = published(content.services);
+  const testimonials = published(content.testimonials);
   const principles = published(content.principles).slice(0, 4);
 
   // Tells search engines that both name spellings and every profile belong to this site.
@@ -130,11 +129,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         signature={hero.showSignature ? tl(settings.siteName, lang) : undefined}
         note={tl(hero.note, lang)}
       >
-        <div>
-          <p className="sr-only">{t.home.techStack}</p>
-          <TechChips stack={hero.techStack} />
-        </div>
-        <Credential about={about} locale={lang} />
         <div className="flex flex-col gap-3 xs:flex-row">
           <Link href={`/${lang}/contact`} className="btn btn-primary px-6">
             {tl(hero.primaryCta, lang) || t.common.startProject}
@@ -144,6 +138,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             {tl(hero.secondaryCta, lang) || t.common.viewAllProjects}
           </Link>
         </div>
+        <div>
+          <p className="sr-only">{t.home.techStack}</p>
+          <TechChips stack={hero.techStack} />
+        </div>
+        <Credential about={about} locale={lang} />
       </PageHero>
 
       <StatsBar stats={published(content.stats)} locale={lang} />
@@ -170,22 +169,27 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </section>
       )}
 
-      {services.length > 0 && (
-        <section className="container-x py-12 sm:py-16" aria-labelledby="services-title">
-          <SectionHeading
-            id="services-title"
-            eyebrow={t.home.servicesEyebrow}
-            title={t.home.servicesTitle}
-            action={
-              <Link href={`/${lang}/services`} className="btn btn-outline btn-sm">
-                {t.common.letsWork}
-                <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-              </Link>
-            }
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s, i) => (
-              <ServiceCard key={s.id} service={s} locale={lang} index={i} cta={t.common.learnMore} />
+      {testimonials.length > 0 && (
+        <section className="container-x pb-12 sm:pb-16" aria-labelledby="testimonials-title">
+          <h2 id="testimonials-title" className="heading-md mb-6 text-2xl">{t.home.testimonialsTitle}</h2>
+          <div className="grid gap-5 lg:grid-cols-2">
+            {testimonials.map((x) => (
+              <figure key={x.id} className="card flex flex-col gap-5 p-6 sm:p-8" data-reveal>
+                <Quote className="size-8 text-primary" aria-hidden="true" />
+                <blockquote className="flex-1 text-lg leading-relaxed">“{tl(x.quote, lang)}”</blockquote>
+                <figcaption className="text-sm">
+                  <div className="mb-1 flex gap-0.5 text-amber-400" aria-label={`${x.rating}/5`}>
+                    {Array.from({ length: x.rating }, (_, i) => (
+                      <Star key={i} className="size-4 fill-current" aria-hidden="true" />
+                    ))}
+                  </div>
+                  <span className="block font-semibold">{x.name}</span>
+                  <span className="text-muted">
+                    {tl(x.role, lang)}
+                    {x.company && `, ${x.company}`}
+                  </span>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </section>
@@ -204,7 +208,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               {tl(about.title, lang)} <span className="text-highlight">{tl(about.highlight, lang)}</span>
             </h2>
             <p className="mt-4 leading-relaxed text-muted">{tl(about.intro, lang)}</p>
-            <Credential about={about} locale={lang} className="mt-4" />
             <Link href={`/${lang}/about`} className="btn btn-primary btn-sm mt-6">
               {t.home.moreAboutMe}
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />

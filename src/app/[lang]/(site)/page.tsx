@@ -17,7 +17,7 @@ import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Credential } from "@/components/ui/Credential";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { ServiceLinks } from "@/components/ui/ServiceLinks";
-import { areaServedLd } from "@/lib/areas";
+import { areaServedLd, clientsSentence } from "@/lib/areas";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -206,7 +206,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <h2 id="about-title" className="heading-lg">
               {tl(about.title, lang)} <span className="text-highlight">{tl(about.highlight, lang)}</span>
             </h2>
-            <p className="mt-4 leading-relaxed text-muted">{tl(about.intro, lang)}</p>
+            <p className="mt-4 leading-relaxed text-muted">
+              {tl(about.intro, lang)} {clientsSentence(lang)}
+            </p>
             <Link href={`/${lang}/about`} className="btn btn-primary btn-sm mt-6">
               {t.home.moreAboutMe}
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />

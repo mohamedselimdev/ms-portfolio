@@ -6,7 +6,7 @@ import { hasText, isLocale, tl } from "@/i18n/config";
 import { getSiteContent, published } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
 import { siteUrl } from "@/lib/utils";
-import { areaServedLd } from "@/lib/areas";
+import { areaServedLd, clientsSentence } from "@/lib/areas";
 import { ALL_NAMES, PHOTOS, portraitAlt } from "@/lib/identity";
 import { Icon, TechIcon } from "@/components/icons";
 import { PageHero } from "@/components/ui/PageHero";
@@ -34,7 +34,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   const journey = published(content.journey);
   const skills = published(content.skills);
   const certificates = published(content.certificates);
-  const paragraphs = tl(about.story, lang).split(/\n{2,}/).filter(Boolean);
+  const paragraphs = [...tl(about.story, lang).split(/\n{2,}/).filter(Boolean), clientsSentence(lang)];
   const sameAs = published(content.socials).map((s) => s.url).filter((u) => u.startsWith("http"));
 
   const personLd = {

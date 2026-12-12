@@ -6,6 +6,7 @@ import { hasText, isLocale, tl } from "@/i18n/config";
 import { getSiteContent, published } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
 import { siteUrl } from "@/lib/utils";
+import { areaServedLd } from "@/lib/areas";
 import { ALL_NAMES, PHOTOS, portraitAlt } from "@/lib/identity";
 import { Icon, TechIcon } from "@/components/icons";
 import { PageHero } from "@/components/ui/PageHero";
@@ -38,16 +39,23 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
   const personLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: settings.siteName.en,
-    alternateName: [...new Set([settings.siteName.ar, ...ALL_NAMES].filter(Boolean))].filter((n) => n !== "mohamedselim.dev" && n !== settings.siteName.en),
-    jobTitle: settings.role.en,
-    url: `${siteUrl()}/${lang}`,
-    image: PHOTOS.map((p) => ({ "@type": "ImageObject", url: `${siteUrl()}${p.src}`, caption: p.alt.en, width: p.width, height: p.height })),
-    sameAs,
-    knowsLanguage: ["ar", "en", "ru"],
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Ural Federal University" },
-    knowsAbout: skills.map((s) => s.name),
+    "@type": "ProfilePage",
+    url: `${siteUrl()}/${lang}/about`,
+    inLanguage: lang,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${siteUrl()}/#person`,
+      name: settings.siteName.en,
+      alternateName: [...new Set([settings.siteName.ar, ...ALL_NAMES].filter(Boolean))].filter((n) => n !== "mohamedselim.dev" && n !== settings.siteName.en),
+      jobTitle: settings.role.en,
+      url: `${siteUrl()}/${lang}`,
+      image: PHOTOS.map((p) => ({ "@type": "ImageObject", url: `${siteUrl()}${p.src}`, caption: p.alt.en, width: p.width, height: p.height })),
+      sameAs,
+      knowsLanguage: ["ar", "en", "ru"],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Ural Federal University" },
+      knowsAbout: skills.map((s) => s.name),
+      areaServed: areaServedLd(),
+    },
   };
 
   return (

@@ -17,6 +17,8 @@ import { ProjectCard } from "@/components/ui/ProjectCard";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { Credential } from "@/components/ui/Credential";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { ServiceLinks } from "@/components/ui/ServiceLinks";
+import { areaServedLd } from "@/lib/areas";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -87,7 +89,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         "@id": `${siteUrl()}/#person`,
         name: tl(settings.siteName, lang),
         alternateName: names,
-        jobTitle: tl(content.seo.title, lang).split("|").pop()?.trim() || tl(settings.role, lang),
+        jobTitle: tl(settings.role, lang),
         description: tl(content.seo.description, lang),
         url: home,
         image: [
@@ -108,6 +110,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         knowsAbout: published(content.skills).map((s) => s.name),
         email: `mailto:${settings.email}`,
         homeLocation: { "@type": "Place", name: "Cairo, Egypt" },
+        areaServed: areaServedLd(),
       },
     ],
   };
@@ -187,6 +190,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
       )}
+
+      <ServiceLinks locale={lang} />
 
       <section className="container-x py-12 sm:py-16" aria-labelledby="about-title">
         <div className="card grid gap-8 overflow-hidden p-4 sm:p-6 lg:grid-cols-[0.8fr_1.2fr_1fr] lg:items-center lg:gap-10 lg:p-8" data-reveal>

@@ -303,10 +303,10 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                   <Star key={i} className="size-4 fill-current" aria-hidden="true" />
                 ))}
               </div>
-              <span className="block font-semibold">{testimonial.name}</span>
+              <span className="block font-semibold">{tl(testimonial.name, lang)}</span>
               <span className="text-muted">
                 {tl(testimonial.role, lang)}
-                {testimonial.company && `, ${testimonial.company}`}
+                {testimonial.company && `, ${tl(testimonial.company, lang)}`}
               </span>
             </figcaption>
           </figure>

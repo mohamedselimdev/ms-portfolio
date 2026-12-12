@@ -183,10 +183,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                       <Star key={i} className="size-4 fill-current" aria-hidden="true" />
                     ))}
                   </div>
-                  <span className="block font-semibold">{x.name}</span>
+                  <span className="block font-semibold">{tl(x.name, lang)}</span>
                   <span className="text-muted">
                     {tl(x.role, lang)}
-                    {x.company && `, ${x.company}`}
+                    {x.company && `, ${tl(x.company, lang)}`}
                   </span>
                 </figcaption>
               </figure>

@@ -22,7 +22,7 @@ export async function GET() {
   const body = [
     `# ${settings.siteName.en} (${settings.siteName.ar})`,
     "",
-    `> ${clean(settings.role.en)}. Builds online stores, booking systems, inventory and sales (POS) systems, business management systems, admin dashboards and websites for clients in ${areas} and the rest of Egypt, working remotely, plus clients abroad. Site available in English (/en) and Arabic (/ar).`,
+    `> ${clean(settings.role.en)}. Builds online stores, booking systems, inventory and sales (POS) systems, business management systems, admin dashboards and websites for clients in ${areas}, the rest of Egypt and any country worldwide, working remotely. Site available in English (/en) and Arabic (/ar).`,
     "",
     "## Services",
     ...SERVICE_PAGES.map((s) => `- [${s.title.en}](${base}/en/services/${s.slug}): ${clean(s.metaDescription.en)} Arabic: ${base}/ar/services/${s.slug}`),

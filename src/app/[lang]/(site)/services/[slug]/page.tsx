@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { getMessages } from "@/i18n";
 import { isLocale, lines, tl } from "@/i18n/config";
 import { getSiteContent, published } from "@/lib/content";
@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/metadata";
 import { siteUrl } from "@/lib/utils";
 import { portraitAlt } from "@/lib/identity";
 import { getServicePage } from "@/lib/service-pages";
-import { areaServedLd, areasSentence } from "@/lib/areas";
+import { areaServedLd } from "@/lib/areas";
 import { Icon } from "@/components/icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -104,10 +104,6 @@ export default async function ServiceLandingPage({ params }: PageProps<"/[lang]/
         note={tl(content.hero.note, lang)}
         compact
       >
-        <p className="flex items-start gap-2 text-sm text-muted">
-          <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-          {areasSentence(lang)}
-        </p>
         <div className="flex flex-col gap-3 xs:flex-row">
           <Link href={`/${lang}/contact`} className="btn btn-primary px-6">
             {t.common.startProject}

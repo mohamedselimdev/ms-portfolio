@@ -24,9 +24,9 @@ export function areaServedLd() {
   ];
 }
 
-/** One readable sentence naming the areas, for visible copy. */
-export function areasSentence(lang: Locale): string {
+/** One short sentence on who he works with, woven into the About copy. */
+export function clientsSentence(lang: Locale): string {
   return lang === "ar"
-    ? "أعمل مع الشركات والمحلات وروّاد الأعمال في القاهرة والجيزة و6 أكتوبر والشيخ زايد وكل محافظات مصر، ومع عملاء من أي دولة في العالم، عن بُعد عبر واتساب والمكالمات والاجتماعات أونلاين."
-    : "I work with companies, shops and founders in Cairo, Giza, 6th of October City, Sheikh Zayed and the rest of Egypt, and with clients in any country worldwide, remotely over WhatsApp, calls and online meetings.";
+    ? "أعمل عن بُعد مع عملاء من مصر ومن أي مكان في العالم، ومن أحدث عملائي متجر وعيادة في مدينة 6 أكتوبر."
+    : "I work remotely with clients in Egypt and around the world, and recent clients include a shop and a clinic in 6th of October City.";
 }

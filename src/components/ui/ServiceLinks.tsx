@@ -1,14 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { tl } from "@/i18n/config";
 import { SERVICE_PAGES } from "@/lib/service-pages";
-import { areasSentence } from "@/lib/areas";
 import { Icon } from "@/components/icons";
 import { SectionHeading } from "./SectionHeading";
 
 /**
- * Internal links to every service landing page, plus one plain sentence on where clients come from.
+ * Internal links to every service landing page.
  * Gives crawlers and AI assistants a clear path from the home and services pages to each specialty.
  */
 export function ServiceLinks({ locale, exclude, headingId = "specialties-title" }: { locale: Locale; exclude?: string; headingId?: string }) {
@@ -20,7 +19,7 @@ export function ServiceLinks({ locale, exclude, headingId = "specialties-title" 
         id={headingId}
         eyebrow={ar ? "تخصصات" : "Specialties"}
         title={exclude ? (ar ? "خدمات أخرى" : "Other services") : ar ? "إيه اللي محتاج تبنيه؟" : "What do you need built?"}
-        subtitle={exclude ? undefined : areasSentence(locale)}
+        subtitle={exclude ? undefined : ar ? "اختار اللي يناسب شغلك، ولكل خدمة صفحة بتشرح ببنيها إزاي." : "Pick what fits your business. Each service has its own page on how I build it."}
       />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((p, i) => (
@@ -38,12 +37,6 @@ export function ServiceLinks({ locale, exclude, headingId = "specialties-title" 
           </li>
         ))}
       </ul>
-      {!exclude && (
-        <p className="mt-6 flex items-center gap-2 text-sm text-muted">
-          <MapPin className="size-4 shrink-0 text-accent" aria-hidden="true" />
-          {ar ? "من عملائي محل وعيادة في مدينة 6 أكتوبر، وبشتغل عن بُعد مع عملاء في أي مكان، جوه مصر أو برّاها." : "Recent clients include a shop and a clinic in 6th of October City, and I work remotely with clients anywhere, in Egypt or worldwide."}
-        </p>
-      )}
     </section>
   );
 }

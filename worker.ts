@@ -3,6 +3,7 @@ import openNext from "./.open-next/worker.js";
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "./.open-next/worker.js";
 
 const PUBLIC_PAGE = /^\/(en|ar)(\/(about|contact|pricing|services|projects)(\/[a-z0-9-]+)?)?\/?$/;
+const PUBLIC_HOSTS = new Set(["mohamedselim.dev", "www.mohamedselim.dev"]);
 const TTL_SECONDS = 60; // shortcut: CMS edits show up within a minute, purge on edit if that is too slow.
 
 type Handler = { fetch(request: Request, env: unknown, ctx: ExecutionContext): Promise<Response> };
@@ -10,6 +11,11 @@ type Handler = { fetch(request: Request, env: unknown, ctx: ExecutionContext): P
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // Plain HTTP on the public domains goes to HTTPS, so HSTS applies from the first visit.
+    if (url.protocol === "http:" && PUBLIC_HOSTS.has(url.hostname)) {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     const cacheable =
       request.method === "GET" &&
       PUBLIC_PAGE.test(url.pathname) &&

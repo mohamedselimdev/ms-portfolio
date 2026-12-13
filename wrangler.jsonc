@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": "worker.ts",
   "name": "portfolio",
+  "account_id": "4ff5db87fe97033ccc5adfd6c757d55f",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {

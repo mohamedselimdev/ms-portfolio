@@ -8,6 +8,15 @@ const TTL_SECONDS = 60; // shortcut: CMS edits show up within a minute, purge on
 
 type Handler = { fetch(request: Request, env: unknown, ctx: ExecutionContext): Promise<Response> };
 
+function isFlightRequest(request: Request, url: URL) {
+  return (
+    request.headers.has("rsc") ||
+    request.headers.has("next-router-prefetch") ||
+    request.headers.has("next-router-state-tree") ||
+    url.searchParams.has("_rsc")
+  );
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -19,6 +28,9 @@ export default {
     const cacheable =
       request.method === "GET" &&
       PUBLIC_PAGE.test(url.pathname) &&
+      // Next client navigations and prefetches ask for the RSC payload on the same path. The cache key is
+      // path only, so one of those stored as "the page" would be served to normal visits as raw RSC text.
+      !isFlightRequest(request, url) &&
       !(request.headers.get("cookie") ?? "").includes("ms_session=");
     if (!cacheable) return (openNext as Handler).fetch(request, env, ctx);
 
@@ -34,6 +46,7 @@ export default {
 
     const res = await (openNext as Handler).fetch(request, env, ctx);
     if (res.status !== 200 || res.headers.has("set-cookie")) return res;
+    if (!(res.headers.get("content-type") ?? "").includes("text/html")) return res;
     const stored = new Response(res.clone().body, res);
     stored.headers.set("Cache-Control", `public, max-age=0, s-maxage=${TTL_SECONDS}`);
     ctx.waitUntil(cache.put(key, stored));

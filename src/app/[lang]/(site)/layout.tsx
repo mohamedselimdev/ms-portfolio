@@ -10,7 +10,7 @@ import { RevealObserver } from "@/components/ui/RevealObserver";
 import { PageTracker } from "@/components/ui/PageTracker";
 import { ContactDock } from "@/components/site/ContactDock";
 
-const DEFAULT_WHATSAPP = "+201023118412";
+const DEFAULT_WHATSAPP = "+201023118421";
 
 export default async function SiteLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;

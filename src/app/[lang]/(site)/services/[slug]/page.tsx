@@ -5,9 +5,10 @@ import { getMessages } from "@/i18n";
 import { isLocale, lines, tl } from "@/i18n/config";
 import { getSiteContent, published } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
-import { siteUrl } from "@/lib/utils";
+import { siteUrl, updatedLabel } from "@/lib/utils";
 import { portraitAlt } from "@/lib/identity";
-import { costFaq, getServicePage, servicePrices } from "@/lib/service-pages";
+import { costFaq, getServicePage, servicePrices, SERVICES_UPDATED } from "@/lib/service-pages";
+import { comparesFor } from "@/lib/compare-pages";
 import { egp } from "@/lib/pricing";
 import { areaServedLd } from "@/lib/areas";
 import { Icon } from "@/components/icons";
@@ -43,6 +44,8 @@ export default async function ServiceLandingPage({ params }: PageProps<"/[lang]/
   const prices = servicePrices(page);
   const faqs = [costFaq(page), ...page.faqs].map((f, i) => ({ id: `${page.slug}-faq-${i}`, question: tl(f.q, lang), answer: tl(f.a, lang) }));
 
+  const compares = comparesFor(page.slug);
+  const updated = updatedLabel(SERVICES_UPDATED, lang);
   const base = siteUrl();
   const url = `${base}/${lang}/services/${page.slug}`;
   const ld = {
@@ -68,6 +71,16 @@ export default async function ServiceLandingPage({ params }: PageProps<"/[lang]/
         ...(projects.length && {
           subjectOf: projects.map((p) => ({ "@type": "CreativeWork", name: tl(p.title, lang), url: `${base}/${lang}/projects/${p.slug}` })),
         }),
+      },
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: tl(page.metaTitle, lang),
+        inLanguage: lang,
+        dateModified: SERVICES_UPDATED,
+        author: { "@id": `${base}/#person` },
+        about: { "@id": `${url}#service` },
       },
       {
         "@type": "BreadcrumbList",
@@ -140,6 +153,13 @@ export default async function ServiceLandingPage({ params }: PageProps<"/[lang]/
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
           </div>
+          {compares.map((c) => (
+            <Link key={c.slug} href={`/${lang}/compare/${c.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
+              {tl(c.title, lang)}
+              <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+            </Link>
+          ))}
+          <p className="mt-5 text-xs text-subtle"><time dateTime={SERVICES_UPDATED}>{updated}</time></p>
         </div>
         <div className="card p-5 sm:p-6" data-reveal>
           <h2 className="heading-md text-lg">{ar ? "اللي بيتسلم معاك" : "What you get"}</h2>

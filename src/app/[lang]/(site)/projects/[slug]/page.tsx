@@ -6,7 +6,7 @@ import { hasText, isLocale, lines, list, plain, tl } from "@/i18n/config";
 import { Highlight } from "@/components/ui/Highlight";
 import { getProjectBySlug, published } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
-import { siteUrl } from "@/lib/utils";
+import { siteUrl, updatedLabel } from "@/lib/utils";
 import { GithubIcon, Icon, TechIcon } from "@/components/icons";
 import { ProjectCover } from "@/components/ui/ProjectCover";
 import { Gallery } from "@/components/ui/Gallery";
@@ -57,6 +57,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
   const gallery = project.gallery.filter((g) => g.src).map((g) => ({ src: g.src, caption: tl(g.caption, lang) }));
 
+  const updated = updatedLabel(project.updatedAt, lang);
   const projectUrl = `${siteUrl()}/${lang}/projects/${project.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -67,6 +68,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         description: tl(project.summary, lang),
         url: projectUrl,
         inLanguage: lang,
+        ...(updated && { dateModified: project.updatedAt }),
         author: { "@type": "Person", "@id": `${siteUrl()}/#person`, name: content.settings.siteName.en, url: `${siteUrl()}/${lang}` },
         ...(project.image && { image: `${siteUrl()}${project.image}` }),
         ...(stack.length && { keywords: stack.join(", ") }),
@@ -124,6 +126,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               )}
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">{tl(project.summary, lang)}</p>
+            {updated && <p className="text-xs text-subtle"><time dateTime={project.updatedAt}>{updated}</time></p>}
             <SiteLink url={project.liveUrl} className="self-start text-base" />
             <div className="flex flex-wrap gap-3">
               {project.liveUrl && (

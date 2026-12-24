@@ -20,3 +20,11 @@ export const DEFAULT_WHATSAPP = "+201023118421";
 export const whatsappLink = (phone: string) => `https://wa.me/${phone.replace(/[^\d]/g, "")}`;
 
 export const isExternal = (url: string) => /^https?:\/\//.test(url);
+
+/** "Last updated" line for content pages; empty when the date is missing or invalid. */
+export function updatedLabel(iso: string | undefined, lang: string) {
+  const d = iso ? new Date(iso) : null;
+  if (!d || Number.isNaN(d.getTime())) return "";
+  const date = new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-GB", { dateStyle: "long" }).format(d);
+  return lang === "ar" ? `آخر تحديث: ${date}` : `Last updated: ${date}`;
+}

@@ -19,8 +19,10 @@ import { areaServedLd } from "@/lib/areas";
 export async function generateMetadata({ params }: PageProps<"/[lang]/services">) {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { pages } = await getSiteContent();
-  return pageMeta(lang, "/services", tl(pages.servicesTitle, lang), tl(pages.servicesSubtitle, lang));
+  // Keyword-rich title and description in code: the CMS heading reads well on the page but is too vague for search results.
+  return lang === "ar"
+    ? pageMeta(lang, "/services", "خدمات برمجة مواقع ومتاجر وأنظمة إدارة في مصر", "برمجة متاجر إلكترونية، أنظمة مخازن ومبيعات، أنظمة حجز، لوحات تحكم ومواقع شركات بالعربي والإنجليزي، بأسعار واضحة تبدأ من صفحة واحدة. شوف الخدمات واحسب التكلفة.")
+    : pageMeta(lang, "/services", "Web, e-commerce and business system development services in Egypt", "Online stores, inventory and sales systems, booking systems, admin dashboards and company websites in Arabic and English, with clear starting prices. See the services and estimate the cost.");
 }
 
 export default async function ServicesPage({ params }: PageProps<"/[lang]/services">) {

@@ -34,6 +34,9 @@ export interface ServicePage {
 
 const l = (en: string, ar: string): L => ({ en, ar });
 
+/** Date the service pages were last reviewed (YYYY-MM-DD). Update it when their content changes. */
+export const SERVICES_UPDATED = "2026-12-24";
+
 export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "ecommerce-development",

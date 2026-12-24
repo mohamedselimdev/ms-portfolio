@@ -80,7 +80,7 @@ export function Header({ nav, logo, name, role }: HeaderProps) {
           <Suspense>
             <LanguageSwitcher />
           </Suspense>
-          <Link href={`/${locale}/contact`} className="btn btn-primary btn-sm hidden md:inline-flex lg:min-h-11 lg:px-5">
+          <Link href={`/${locale}/contact`} className="btn btn-collab btn-sm hidden md:inline-flex lg:min-h-11 lg:px-5">
             {t.common.hireMe}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </Link>
@@ -119,7 +119,7 @@ export function Header({ nav, logo, name, role }: HeaderProps) {
               </li>
             ))}
           </ul>
-          <Link href={`/${locale}/contact`} className="btn btn-primary mt-3 w-full">
+          <Link href={`/${locale}/contact`} className="btn btn-collab mt-3 w-full">
             {t.common.startProject}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </Link>

@@ -23,7 +23,7 @@ export function CtaBanner({ content, locale, t }: { content: Content; locale: Lo
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-3 xs:flex-row">
               <WhatsAppButton phone={settings.whatsapp} message={t.contact.whatsappGreeting}>{t.contact.whatsappCta}</WhatsAppButton>
-              <Link href={`/${locale}/contact`} className="btn btn-outline">
+              <Link href={`/${locale}/contact`} className="btn btn-collab">
                 {t.common.startProject}
                 <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
               </Link>

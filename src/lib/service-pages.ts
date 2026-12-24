@@ -1,4 +1,5 @@
 import type { L } from "@/lib/types";
+import { egp, startingPrice, type FeatureId, type ProjectTypeId } from "@/lib/pricing";
 
 /**
  * Dedicated landing pages, one per commercial service people search for
@@ -7,11 +8,13 @@ import type { L } from "@/lib/types";
  * Rules for this file:
  * - Every claim must be true of Mohamed's real work. Projects are referenced by CMS slug and only
  *   rendered when that project exists and is published, so nothing here invents a client or result.
- * - No prices, sales figures or reviews are written here: prices come from the pricing calculator.
+ * - No prices, sales figures or reviews are written here: `cost` names calculator scopes and the numbers come from there.
  * - One page per service, never one page per city.
  */
 export interface ServicePage {
   slug: string;
+  /** Cost question, answered with the calculator's own numbers for these scopes. The first is the cheapest. */
+  cost: { q: L; scopes: { type: ProjectTypeId; features?: FeatureId[] }[] };
   icon: string;
   /** <title> without the name suffix (the layout template adds it). */
   metaTitle: L;
@@ -34,6 +37,10 @@ const l = (en: string, ar: string): L => ({ en, ar });
 export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "ecommerce-development",
+    cost: {
+      q: l("How much does an online store cost in Egypt?", "تكلفة إنشاء متجر إلكتروني في مصر كام؟"),
+      scopes: [{ type: "store" }],
+    },
     icon: "shopping-cart",
     metaTitle: l("E-commerce Store Development in Egypt", "برمجة وتصميم متجر إلكتروني في مصر"),
     metaDescription: l(
@@ -55,13 +62,6 @@ export const SERVICE_PAGES: ServicePage[] = [
     ),
     projects: ["hema-phone", "aldoctor-dates", "shrouk", "elshafey-fertilizers"],
     faqs: [
-      {
-        q: l("How much does an online store cost in Egypt?", "تكلفة إنشاء متجر إلكتروني في مصر كام؟"),
-        a: l(
-          "It depends on the number of products, languages, payment method and the dashboard features you need. The pricing calculator on this site gives you a range and a timeline in under a minute, and I confirm the final price after a short call.",
-          "التكلفة بتعتمد على عدد المنتجات واللغات وطريقة الدفع ومميزات لوحة التحكم اللي محتاجها. حاسبة الأسعار على الموقع بتديك سعر تقريبي ومدة في أقل من دقيقة، وبأكد السعر النهائي بعد مكالمة قصيرة.",
-        ),
-      },
       {
         q: l("Do you build the store from scratch or on a platform like Shopify?", "بتبرمج المتجر من الصفر ولا على منصة زي شوبيفاي؟"),
         a: l(
@@ -87,6 +87,10 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "inventory-sales-systems",
+    cost: {
+      q: l("How much does an inventory and sales system cost?", "تكلفة نظام المخازن والمبيعات كام؟"),
+      scopes: [{ type: "system" }, { type: "webapp" }],
+    },
     icon: "database",
     metaTitle: l("Inventory, Sales & POS System Development", "برمجة نظام مخازن ومبيعات ونقاط بيع"),
     metaDescription: l(
@@ -140,6 +144,10 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "booking-systems",
+    cost: {
+      q: l("How much does a booking system cost?", "تكلفة نظام الحجز كام؟"),
+      scopes: [{ type: "business", features: ["booking"] }, { type: "webapp" }],
+    },
     icon: "workflow",
     metaTitle: l("Online Booking Systems for Clinics & Services", "برمجة نظام حجز مواعيد أونلاين للعيادات والخدمات"),
     metaDescription: l(
@@ -186,6 +194,10 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "business-management-systems",
+    cost: {
+      q: l("How much does a business management system cost?", "تكلفة نظام إدارة الشركات كام؟"),
+      scopes: [{ type: "system" }, { type: "webapp" }],
+    },
     icon: "briefcase",
     metaTitle: l("Custom Business Management Software", "برمجة أنظمة إدارة الشركات وبرمجيات مخصصة"),
     metaDescription: l(
@@ -232,6 +244,10 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "admin-dashboards",
+    cost: {
+      q: l("How much does an admin dashboard cost?", "تكلفة لوحة التحكم كام؟"),
+      scopes: [{ type: "system" }],
+    },
     icon: "layout-grid",
     metaTitle: l("Admin Dashboard & Web App Development", "برمجة لوحات التحكم وتطبيقات الويب"),
     metaDescription: l(
@@ -271,6 +287,10 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "website-development",
+    cost: {
+      q: l("How much does a website cost in Egypt?", "تكلفة عمل موقع إلكتروني في مصر كام؟"),
+      scopes: [{ type: "landing" }, { type: "business" }],
+    },
     icon: "globe",
     metaTitle: l("Website Design & Development in Egypt", "تصميم وبرمجة مواقع الشركات في مصر"),
     metaDescription: l(
@@ -311,3 +331,49 @@ export const SERVICE_PAGES: ServicePage[] = [
 ];
 
 export const getServicePage = (slug: string) => SERVICE_PAGES.find((p) => p.slug === slug);
+
+export const servicePrices = (page: ServicePage) => page.cost.scopes.map((x) => startingPrice(x.type, x.features));
+
+/** Number-first answer to "how much does it cost", shown on the page and in its FAQ markup. */
+export function costFaq(page: ServicePage): { q: L; a: L } {
+  const prices = servicePrices(page);
+  return {
+    q: page.cost.q,
+    a: l(
+      `${prices.map((x) => `${x.label.en}: from about ${egp(x.price, "en")}, about ${x.days} working days, ${x.pages === 1 ? "one page" : `up to ${x.pages} pages`}${x.includes.length ? `, including ${x.includes.map((i) => i.en.toLowerCase()).join(", ")}` : ""}.`).join(" ")} Extra pages, features or a second language add to the price. Domain and server costs are separate, usually a few hundred pounds a year. I confirm the final price after a short call.`,
+      `${prices.map((x) => `${x.label.ar}: من حوالي ${egp(x.price, "ar")}، وحوالي ${x.days} يوم عمل، ${x.pages === 1 ? "صفحة واحدة" : `لحد ${x.pages} صفحات`}${x.includes.length ? `، وشامل ${x.includes.map((i) => i.ar).join("، ")}` : ""}.`).join(" ")} الصفحات أو المميزات الزيادة أو اللغة التانية بتزود السعر. الدومين والسيرفر حسابهم لوحدهم، وغالبًا بضع مئات من الجنيهات في السنة. وبأكد السعر النهائي بعد مكالمة قصيرة.`,
+    ),
+  };
+}
+
+/** Buyer questions on the home page. Same facts as the service pages and the calculator. */
+export const HOME_FAQS: { q: L; a: L }[] = [
+  {
+    q: l("How much does a website or a system cost?", "الموقع أو السيستم بيتكلف كام؟"),
+    a: l(
+      `A landing page starts from about ${egp(startingPrice("landing").price, "en")}, a company website from about ${egp(startingPrice("business").price, "en")}, and an online store or a management system from about ${egp(startingPrice("store").price, "en")}. The calculator gives you a range for your exact case, and I confirm the final price after a short call.`,
+      `صفحة الهبوط بتبدأ من حوالي ${egp(startingPrice("landing").price, "ar")}، وموقع الشركة من حوالي ${egp(startingPrice("business").price, "ar")}، والمتجر الإلكتروني أو السيستم الإداري من حوالي ${egp(startingPrice("store").price, "ar")}. الحاسبة بتديك سعر تقريبي لحالتك بالظبط، وبأكد السعر النهائي بعد مكالمة قصيرة.`,
+    ),
+  },
+  {
+    q: l("Will I pay a monthly platform fee?", "هدفع اشتراك شهري؟"),
+    a: l(
+      "No platform subscription. I write the code myself, so the site and its data are yours. The domain and server are separate, usually a few hundred pounds a year.",
+      "مفيش اشتراك شهري لمنصة. أنا بكتب الكود بنفسي، فالموقع وبياناته ملكك. الدومين والسيرفر حسابهم لوحدهم، وغالبًا بضع مئات من الجنيهات في السنة.",
+    ),
+  },
+  {
+    q: l("How is payment split?", "الدفع بيتقسم إزاي؟"),
+    a: l(
+      "Usually 50% at the start, 25% after the demo and 25% on final delivery.",
+      "غالبًا 50% في البداية و25% بعد العرض التجريبي و25% عند التسليم النهائي.",
+    ),
+  },
+  {
+    q: l("Do you work with clients outside Cairo?", "بتشتغل مع عملاء بره القاهرة؟"),
+    a: l(
+      "Yes. I work remotely with clients in Cairo, Giza, 6th of October, Sheikh Zayed and the rest of Egypt, and with clients abroad.",
+      "أيوه. بشتغل عن بُعد مع عملاء في القاهرة والجيزة و6 أكتوبر والشيخ زايد وباقي مصر، ومع عملاء بره مصر كمان.",
+    ),
+  },
+];

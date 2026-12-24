@@ -7,12 +7,14 @@ import { getSiteContent, published } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
 import { siteUrl } from "@/lib/utils";
 import { portraitAlt } from "@/lib/identity";
-import { getServicePage } from "@/lib/service-pages";
+import { costFaq, getServicePage, servicePrices } from "@/lib/service-pages";
+import { egp } from "@/lib/pricing";
 import { areaServedLd } from "@/lib/areas";
 import { Icon } from "@/components/icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { FaqList } from "@/components/ui/Faq";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { ServiceLinks } from "@/components/ui/ServiceLinks";
@@ -38,7 +40,8 @@ export default async function ServiceLandingPage({ params }: PageProps<"/[lang]/
   const steps = published(content.process);
   const features = lines(page.features, lang);
   const paragraphs = tl(page.body, lang).split(/\n{2,}/).filter(Boolean);
-  const faqs = page.faqs.map((f, i) => ({ id: `${page.slug}-faq-${i}`, question: tl(f.q, lang), answer: tl(f.a, lang) }));
+  const prices = servicePrices(page);
+  const faqs = [costFaq(page), ...page.faqs].map((f, i) => ({ id: `${page.slug}-faq-${i}`, question: tl(f.q, lang), answer: tl(f.a, lang) }));
 
   const base = siteUrl();
   const url = `${base}/${lang}/services/${page.slug}`;
@@ -56,6 +59,12 @@ export default async function ServiceLandingPage({ params }: PageProps<"/[lang]/
         provider: { "@type": "Person", "@id": `${base}/#person`, name: content.settings.siteName.en, url: `${base}/${lang}`, jobTitle: tl(content.settings.role, lang) },
         areaServed: areaServedLd(),
         availableLanguage: ["ar", "en"],
+        offers: prices.map((x) => ({
+          "@type": "Offer",
+          name: tl(x.label, lang),
+          url: `${base}/${lang}/pricing`,
+          priceSpecification: { "@type": "PriceSpecification", minPrice: x.price, priceCurrency: "EGP" },
+        })),
         ...(projects.length && {
           subjectOf: projects.map((p) => ({ "@type": "CreativeWork", name: tl(p.title, lang), url: `${base}/${lang}/projects/${p.slug}` })),
         }),
@@ -104,11 +113,19 @@ export default async function ServiceLandingPage({ params }: PageProps<"/[lang]/
         note={tl(content.hero.note, lang)}
         compact
       >
+        <p>
+          {ar ? "يبدأ من حوالي " : "Starts from about "}
+          <strong className="text-xl font-bold">{egp(prices[0].price, lang)}</strong>
+          <span className="text-muted">{ar ? `، وحوالي ${prices[0].days} يوم عمل` : `, about ${prices[0].days} working days`}</span>
+        </p>
         <div className="flex flex-col gap-3 xs:flex-row">
-          <Link href={`/${lang}/contact`} className="btn btn-primary px-6">
-            {t.common.startProject}
-            <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-          </Link>
+          <WhatsAppButton
+            phone={content.settings.whatsapp}
+            message={ar ? `أهلًا محمد، عايز أسأل عن: ${tl(page.title, lang)}` : `Hi Mohamed, I'd like to ask about: ${tl(page.title, lang)}`}
+            className="btn btn-primary px-6"
+          >
+            {t.contact.whatsappCta}
+          </WhatsAppButton>
           <Link href={`/${lang}/pricing`} className="btn btn-outline px-6">
             {ar ? "احسب التكلفة" : "Estimate the cost"}
           </Link>

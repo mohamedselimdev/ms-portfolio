@@ -1,5 +1,6 @@
 import { getContent } from "@/lib/store";
-import { siteUrl } from "@/lib/utils";
+import { DEFAULT_WHATSAPP, siteUrl, whatsappLink } from "@/lib/utils";
+import { PROJECT_TYPES, egp, startingPrice } from "@/lib/pricing";
 import { SERVICE_PAGES } from "@/lib/service-pages";
 import { SERVICE_AREAS } from "@/lib/areas";
 
@@ -29,12 +30,20 @@ export async function GET() {
     `- [All services and packages](${base}/en/services)`,
     `- [Project cost calculator](${base}/en/pricing)`,
     "",
+    "## Starting prices (one language, custom design)",
+    ...PROJECT_TYPES.map((x) => {
+      const p = startingPrice(x.id);
+      return `- ${p.label.en}: from about ${egp(p.price, "en")}, about ${p.days} working days, up to ${p.pages} page(s)`;
+    }),
+    "- Domain and server costs are separate. The final price is confirmed after a short call.",
+    "",
     "## Projects (real client and personal work)",
     ...projects.map((p) => `- [${clean(p.title.en)}](${base}/en/projects/${p.slug}): ${clean(p.summary.en)}`),
     "",
     "## About and contact",
     `- [About ${settings.siteName.en}](${base}/en/about)`,
     `- [Contact](${base}/en/contact)`,
+    `- [WhatsApp](${whatsappLink(settings.whatsapp || DEFAULT_WHATSAPP)})`,
     "",
   ].join("\n");
 

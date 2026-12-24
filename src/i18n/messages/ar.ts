@@ -158,6 +158,8 @@ const ar: Messages = {
     directSubtitle: "تفضّل رسالة مباشرة؟ تواصل عبر القناة التي تناسبك.",
     emailLabel: "البريد الإلكتروني",
     whatsappLabel: "واتساب",
+    whatsappCta: "كلمني على واتساب",
+    whatsappGreeting: "أهلًا محمد، عايز أتكلم معاك عن مشروع.",
     linkedinLabel: "لينكدإن",
     githubLabel: "GitHub",
     instagramLabel: "إنستجرام",

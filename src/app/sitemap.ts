@@ -18,7 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entry = (p: string, lastModified?: string, priority = 0.7, images: string[] = []) =>
     LOCALES.map((lang) => ({
       url: `${base}/${lang}${p}`,
-      lastModified: lastModified ? new Date(lastModified) : new Date(),
+      // No date is better than a made-up one: crawlers stop trusting lastmod that always says "now".
+      ...(lastModified && { lastModified: new Date(lastModified) }),
       changeFrequency: "monthly" as const,
       priority,
       ...(images.length ? { images } : p === "" || p === "/about" ? { images: photos } : {}),

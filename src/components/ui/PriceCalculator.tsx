@@ -6,6 +6,7 @@ import { ArrowRight, CalendarClock, CheckCircle2, Info } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { tl } from "@/i18n/config";
 import type { L } from "@/lib/types";
+import { WhatsAppButton } from "./WhatsAppButton";
 import {
   ANIMATIONS,
   DESIGNS,
@@ -35,7 +36,8 @@ const copy = {
     range: "Estimated range",
     timeline: (a: number, b: number) => `About ${a}–${b} working days`,
     breakdown: "Breakdown",
-    cta: "Discuss this estimate",
+    whatsapp: "Send it on WhatsApp",
+    cta: "Use the contact form",
     notes: [
       "This is an estimate. The final quote comes after a short call about your details.",
       "Domain and server costs are separate, usually a few hundred pounds a year.",
@@ -57,7 +59,8 @@ const copy = {
     range: "السعر التقريبي",
     timeline: (a: number, b: number) => `نحو ${a}–${b} يوم عمل`,
     breakdown: "التفاصيل",
-    cta: "ناقش هذا التقدير معي",
+    whatsapp: "ابعت التقدير على واتساب",
+    cta: "أو من نموذج التواصل",
     notes: [
       "هذا سعر تقريبي، ويُحدَّد السعر النهائي بعد مكالمة قصيرة حول تفاصيل مشروعك.",
       "تكلفة الدومين والسيرفر منفصلة، وغالبًا بضع مئات من الجنيهات سنويًا.",
@@ -72,7 +75,7 @@ const usd = (n: number) => (n < 0 ? "−" : "") + `${Math.abs(n).toLocaleString(
 const pill =
   "flex h-full min-h-11 cursor-pointer flex-col justify-center rounded-[calc(var(--radius)*0.6)] border border-line-strong bg-white/[0.02] px-3 py-2 text-sm transition-colors peer-checked:border-primary peer-checked:bg-primary/15 peer-focus-visible:ring-2 peer-focus-visible:ring-accent hover:border-primary/60";
 
-export function PriceCalculator() {
+export function PriceCalculator({ whatsapp }: { whatsapp?: string }) {
   const { locale } = useI18n();
   const c = copy[locale];
   const [input, setInput] = useState<EstimateInput>({ type: "business", pages: 5, languages: 2, design: "custom", animation: "basic", speed: "standard", features: [] });
@@ -194,9 +197,10 @@ export function PriceCalculator() {
           </ul>
         </div>
 
+        <WhatsAppButton phone={whatsapp} message={summaryText()}>{c.whatsapp}</WhatsAppButton>
         <Link
           href={`/${locale}/contact`}
-          className="btn btn-primary"
+          className="btn btn-outline"
           onClick={() => {
             try {
               sessionStorage.setItem(ESTIMATE_STORAGE_KEY, summaryText());

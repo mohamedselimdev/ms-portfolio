@@ -117,6 +117,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               {name}
               {tagline && (
                 <>
+                  {" "}
                   <br />
                   <span className="text-highlight text-[0.62em] leading-tight">{tagline}</span>
                 </>

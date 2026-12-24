@@ -9,8 +9,8 @@ import { LogoMark } from "@/components/site/Logo";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { PageTracker } from "@/components/ui/PageTracker";
 import { ContactDock } from "@/components/site/ContactDock";
+import { DEFAULT_WHATSAPP } from "@/lib/utils";
 
-const DEFAULT_WHATSAPP = "+201023118421";
 
 export default async function SiteLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
@@ -58,7 +58,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
         whatsappLabel={t.contact.whatsappLabel}
         instagramLabel={t.contact.instagramLabel}
         bubble={lang === "ar" ? "تواصل الآن" : "Chat now"}
-        greeting={lang === "ar" ? "أهلًا محمد، عايز أتكلم معاك عن مشروع." : "Hi Mohamed, I'd like to talk about a project."}
+        greeting={t.contact.whatsappGreeting}
       />
       <RevealObserver />
       {!admin && <PageTracker />}

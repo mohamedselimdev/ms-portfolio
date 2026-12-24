@@ -14,6 +14,9 @@ export const slugify = (value: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 
+/** Used when the CMS has no WhatsApp number. */
+export const DEFAULT_WHATSAPP = "+201023118421";
+
 export const whatsappLink = (phone: string) => `https://wa.me/${phone.replace(/[^\d]/g, "")}`;
 
 export const isExternal = (url: string) => /^https?:\/\//.test(url);

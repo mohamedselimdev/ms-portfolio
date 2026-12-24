@@ -1,4 +1,4 @@
-import type { L } from "./types";
+import type { L, Locale } from "./types";
 
 /**
  * Project cost calculator. All prices are EGP and live here, so the
@@ -121,6 +121,7 @@ export interface EstimateLine {
 export interface Estimate {
   lines: EstimateLine[];
   total: number;
+  days: number;
   low: number;
   high: number;
   minDays: number;
@@ -163,5 +164,31 @@ export function estimate(input: EstimateInput): Estimate {
   // Keep every estimate inside the MIN_TOTAL – MAX_TOTAL band.
   const total = Math.min(MAX_TOTAL, Math.max(MIN_TOTAL, lines.reduce((s, x) => s + x.amount, 0)));
   const minDays = Math.max(2, Math.round(days * 0.85));
-  return { lines, total, low: Math.max(MIN_TOTAL, round100(total * 0.9)), high: Math.min(MAX_TOTAL, round100(total * 1.15)), minDays, maxDays: Math.max(minDays + 1, Math.round(days * 1.2)) };
+  return { lines, total, days: Math.round(days), low: Math.max(MIN_TOTAL, round100(total * 0.9)), high: Math.min(MAX_TOTAL, round100(total * 1.15)), minDays, maxDays: Math.max(minDays + 1, Math.round(days * 1.2)) };
 }
+
+export interface StartingPrice {
+  label: L;
+  price: number;
+  days: number;
+  pages: number;
+  /** Labels of the features already covered by the price. */
+  includes: L[];
+}
+
+/** The smallest real scope of a project type (one language, custom design), priced by the calculator itself. */
+export function startingPrice(id: ProjectTypeId, features: FeatureId[] = []): StartingPrice {
+  const type = pick(PROJECT_TYPES, id);
+  const { total, days } = estimate({ type: id, pages: type.pages, languages: 1, design: "custom", animation: "basic", speed: "standard", features });
+  const label = (ids: FeatureId[]) => FEATURES.filter((f) => ids.includes(f.id)).map((f) => f.label);
+  const extra = label(features);
+  return {
+    label: l([type.label, ...extra].map((x) => x.en).join(" + "), [type.label, ...extra].map((x) => x.ar).join(" + ")),
+    price: total,
+    days,
+    pages: type.pages,
+    includes: label([...type.included, ...features]),
+  };
+}
+
+export const egp = (n: number, locale: Locale) => (locale === "ar" ? `${n.toLocaleString("en-US")} جنيه` : `${n.toLocaleString("en-US")} EGP`);

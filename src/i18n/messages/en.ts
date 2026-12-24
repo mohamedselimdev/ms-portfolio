@@ -156,6 +156,8 @@ const en = {
     directSubtitle: "Prefer a direct message? Reach out through your preferred channel.",
     emailLabel: "Email",
     whatsappLabel: "WhatsApp",
+    whatsappCta: "Chat on WhatsApp",
+    whatsappGreeting: "Hi Mohamed, I'd like to talk about a project.",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
     instagramLabel: "Instagram",

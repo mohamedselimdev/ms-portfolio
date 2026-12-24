@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Mail, Zap } from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
 import type { Content, Locale } from "@/lib/types";
 import type { Messages } from "@/i18n";
 import { hasText, tl } from "@/i18n/config";
 import { Highlight } from "./Highlight";
+import { WhatsAppButton } from "./WhatsAppButton";
 
 export function CtaBanner({ content, locale, t }: { content: Content; locale: Locale; t: Messages }) {
   const { pages, settings } = content;
@@ -21,16 +22,11 @@ export function CtaBanner({ content, locale, t }: { content: Content; locale: Lo
           </div>
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-3 xs:flex-row">
-              <Link href={`/${locale}/contact`} className="btn btn-primary">
+              <WhatsAppButton phone={settings.whatsapp} message={t.contact.whatsappGreeting}>{t.contact.whatsappCta}</WhatsAppButton>
+              <Link href={`/${locale}/contact`} className="btn btn-outline">
                 {t.common.startProject}
                 <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
               </Link>
-              {settings.email && (
-                <a href={`mailto:${settings.email}`} className="btn btn-outline">
-                  <Mail className="size-4" aria-hidden="true" />
-                  {t.common.sendMessage}
-                </a>
-              )}
             </div>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
               {hasText(settings.responseTime) && (

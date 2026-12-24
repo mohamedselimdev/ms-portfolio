@@ -16,6 +16,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Credential } from "@/components/ui/Credential";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { FaqList } from "@/components/ui/Faq";
+import { HOME_FAQS } from "@/lib/service-pages";
 import { ServiceLinks } from "@/components/ui/ServiceLinks";
 import { areaServedLd, clientsSentence } from "@/lib/areas";
 
@@ -129,12 +132,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         signature={hero.showSignature ? tl(settings.siteName, lang) : undefined}
         note={tl(hero.note, lang)}
       >
-        <div className="flex flex-col gap-3 xs:flex-row">
-          <Link href={`/${lang}/contact`} className="btn btn-primary px-6">
+        <div className="flex flex-col gap-3 xs:flex-row xs:flex-wrap">
+          <WhatsAppButton phone={content.settings.whatsapp} message={t.contact.whatsappGreeting} className="btn btn-primary px-6">
+            {t.contact.whatsappCta}
+          </WhatsAppButton>
+          <Link href={`/${lang}/contact`} className="btn btn-outline px-6">
             {tl(hero.primaryCta, lang) || t.common.startProject}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </Link>
-          <Link href={`/${lang}/projects`} className="btn btn-outline px-6">
+          <Link href={`/${lang}/projects`} className="btn btn-ghost px-6">
             {tl(hero.secondaryCta, lang) || t.common.viewAllProjects}
           </Link>
         </div>
@@ -186,7 +192,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   <span className="block font-semibold">{tl(x.name, lang)}</span>
                   <span className="text-muted">
                     {tl(x.role, lang)}
-                    {x.company && `, ${tl(x.company, lang)}`}
+                    {x.company && `${lang === "ar" ? "،" : ","} ${tl(x.company, lang)}`}
                   </span>
                 </figcaption>
               </figure>
@@ -243,6 +249,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </Link>
         </div>
+      </section>
+
+      <section className="container-x pb-12 sm:pb-16" aria-labelledby="home-faq-title">
+        <h2 id="home-faq-title" className="heading-md mb-6 text-2xl">{lang === "ar" ? "أسئلة قبل ما نبدأ" : "Before we start"}</h2>
+        <FaqList items={HOME_FAQS.map((f, i) => ({ id: `home-faq-${i}`, question: tl(f.q, lang), answer: tl(f.a, lang) }))} />
       </section>
 
       <CtaBanner content={content} locale={lang} t={t} />

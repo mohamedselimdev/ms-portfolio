@@ -43,7 +43,7 @@ export function PageHero({
           )}
           <h1 className="heading-xl hero-title text-balance">
             <Highlight text={title} />
-            {(highlight || titleAfter) && <br />}
+            {(highlight || titleAfter) && <> <br /></>}
             {highlight && <span className="text-highlight">{highlight}</span>} {titleAfter}
           </h1>
           {subtitle && <p className="max-w-xl text-base leading-relaxed text-pretty text-fg/80 sm:text-lg">{subtitle}</p>}

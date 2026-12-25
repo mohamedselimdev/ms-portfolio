@@ -328,7 +328,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
           ) : (
-            <Link href={`/${lang}/contact`} className="btn btn-primary">
+            <Link href={`/${lang}/contact`} className="btn btn-collab">
               {t.common.startProject}
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             </Link>

@@ -89,7 +89,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
           </ul>
         )}
         <div className="flex flex-col gap-3 xs:flex-row">
-          <Link href={`/${lang}/contact`} className="btn btn-primary px-6">
+          <Link href={`/${lang}/contact`} className="btn btn-collab px-6">
             {t.common.startProject}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </Link>
@@ -120,7 +120,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
                 </li>
               ))}
             </ul>
-            <Link href={`/${lang}/contact`} className="btn btn-primary relative mt-auto self-start">
+            <Link href={`/${lang}/contact`} className="btn btn-collab mt-auto self-start">
               {t.common.startProject}
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
@@ -164,7 +164,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
                     </li>
                   ))}
                 </ul>
-                <Link href={`/${lang}/contact`} className={`btn mt-auto self-start ${p.popular ? "btn-primary" : "btn-outline"}`}>
+                <Link href={`/${lang}/contact`} className={`btn mt-auto self-start ${p.popular ? "btn-collab" : "btn-outline"}`}>
                   {t.services.packagesCta}
                   <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
                 </Link>

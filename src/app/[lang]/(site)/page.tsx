@@ -136,7 +136,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <WhatsAppButton phone={content.settings.whatsapp} message={t.contact.whatsappGreeting} className="btn btn-primary px-6">
             {t.contact.whatsappCta}
           </WhatsAppButton>
-          <Link href={`/${lang}/contact`} className="btn btn-outline px-6">
+          <Link href={`/${lang}/contact`} className="btn btn-collab px-6">
             {tl(hero.primaryCta, lang) || t.common.startProject}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </Link>

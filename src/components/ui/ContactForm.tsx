@@ -265,7 +265,7 @@ export function ContactForm({ services, turnstileSiteKey = "" }: { services: str
         </p>
       )}
 
-      <button type="submit" className="btn btn-primary min-h-13 w-full text-base" disabled={pending}>
+      <button type="submit" className="btn btn-collab min-h-13 w-full text-base" disabled={pending}>
         <Send className="size-5 rtl:-scale-x-100" aria-hidden="true" />
         {pending ? t.contact.sending : t.contact.submit}
       </button>

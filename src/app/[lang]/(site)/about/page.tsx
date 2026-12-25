@@ -74,7 +74,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       >
         <Credential about={about} locale={lang} />
         <div className="flex flex-col gap-3 xs:flex-row">
-          <Link href={`/${lang}/contact`} className="btn btn-primary px-6">
+          <Link href={`/${lang}/contact`} className="btn btn-collab px-6">
             {t.common.hireMe}
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           </Link>

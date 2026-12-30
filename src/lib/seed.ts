@@ -2076,6 +2076,227 @@ export function createSeed(): Content {
           "ar": "تحديد الباقات والإضافات وهيكل الدفعات مع صاحب العمل\nبناء منطق الحساب، ومنه تحويل العملات والتقريب لكل عملة\nتصميم واجهة ثنائية اللغة من اليمين لليسار بوضعين فاتح وداكن وتخطيط يبدأ من الجوال\nإضافة حفظ محلي للأسعار وأسعار الصرف وبيانات العميل في المتصفح\nنشر الموقع الثابت على Cloudflare Workers"
         }
       },
+      {
+        "id": "prj-zell",
+        "order": 17,
+        "status": "published",
+        "updatedAt": "2026-12-25T10:00:00.000Z",
+        "slug": "zell-streetwear",
+        "title": {
+          "en": "ZELL — Streetwear Storefront Concept",
+          "ar": "ظل — تصميم متجر ملابس ستريت وير"
+        },
+        "summary": {
+          "en": "A bilingual streetwear storefront where shopping starts from the outfit: browse a runway of five looks, open one, and add the full look to the bag, or pick single pieces in the shop.",
+          "ar": "واجهة متجر ستريت وير بالعربية والإنجليزية يبدأ فيها التسوق من الإطلالة: تصفح خمس إطلالات على الرانواي، وافتح أي واحدة وأضفها كاملة إلى السلة، أو اختر القطع منفردة من المتجر."
+        },
+        "category": "e-commerce",
+        "image": "/images/projects/zell/cover.webp",
+        "gallery": [
+          {
+            "src": "/images/projects/zell/cover.webp",
+            "caption": {
+              "en": "Homepage on desktop and mobile",
+              "ar": "الصفحة الرئيسية على الكمبيوتر والموبايل"
+            }
+          },
+          {
+            "src": "/images/projects/zell/runway.webp",
+            "caption": {
+              "en": "Runway: five looks side by side, each one opens",
+              "ar": "الرانواي: خمس إطلالات جنبًا إلى جنب، وكل واحدة تُفتح"
+            }
+          },
+          {
+            "src": "/images/projects/zell/look.webp",
+            "caption": {
+              "en": "A single look with its pieces, sizes and full-look price",
+              "ar": "إطلالة واحدة بقطعها ومقاساتها وسعرها الكامل"
+            }
+          },
+          {
+            "src": "/images/projects/zell/shop.webp",
+            "caption": {
+              "en": "Shop grid with category filters and search",
+              "ar": "المتجر مع تصنيفات القطع والبحث"
+            }
+          },
+          {
+            "src": "/images/projects/zell/campaign.webp",
+            "caption": {
+              "en": "Campaign section (stock photography from Unsplash)",
+              "ar": "قسم الحملة (صورة جاهزة من Unsplash)"
+            }
+          },
+          {
+            "src": "/images/projects/zell/home-ar.webp",
+            "caption": {
+              "en": "Arabic version, right-to-left",
+              "ar": "النسخة العربية من اليمين إلى اليسار"
+            }
+          },
+          {
+            "src": "/images/projects/zell/mobile.webp",
+            "caption": {
+              "en": "Homepage, a look and the bag on mobile",
+              "ar": "الرئيسية وإطلالة والسلة على الموبايل"
+            }
+          }
+        ],
+        "stack": "HTML, CSS, JavaScript, Cloudflare Workers",
+        "liveUrl": "https://zell-streetwear.mohamedselim.workers.dev",
+        "githubUrl": "",
+        "featured": false,
+        "projectStatus": "completed",
+        "year": "2026",
+        "role": {
+          "en": "Design and front-end development",
+          "ar": "تصميم وتطوير الواجهة الأمامية"
+        },
+        "client": {
+          "en": "Self-initiated concept",
+          "ar": "مشروع مفاهيمي ذاتي"
+        },
+        "timeline": {
+          "en": "",
+          "ar": ""
+        },
+        "overview": {
+          "en": "ZELL is a self-initiated concept, not a client project: a front-end demo of a streetwear store with five looks, twelve pieces and a size finder. It takes no payments and processes no orders. The photography is stock from Unsplash, cut out and retouched.",
+          "ar": "ظل مشروع مفاهيمي ذاتي وليس عملًا لعميل: نموذج واجهة أمامية لمتجر ملابس ستريت وير بخمس إطلالات واثنتي عشرة قطعة وأداة لتقدير المقاس. لا توجد فيه عمليات دفع ولا استقبال طلبات. الصور جاهزة من Unsplash بعد قص خلفياتها وتعديلها."
+        },
+        "challenge": {
+          "en": "Make an editorial, motion-led page still work as a store, on phones and in right-to-left Arabic.",
+          "ar": "أن تظل صفحة بطابع المجلات ومليئة بالحركة تعمل كمتجر فعلًا، على الموبايل وبالعربية من اليمين إلى اليسار."
+        },
+        "solution": {
+          "en": "A static page with hash routes, where each look is linked to its products. A size has to be chosen for every piece before a look goes into the bag. The bag, wishlist and language are saved in the browser, and motion is turned off for visitors who ask for reduced motion.",
+          "ar": "صفحة ثابتة تتنقل بين أقسامها من الرابط نفسه، وكل إطلالة مرتبطة بقطعها. يجب اختيار مقاس لكل قطعة قبل إضافة الإطلالة إلى السلة. تُحفظ السلة والمفضلة واللغة في المتصفح، وتتوقف الحركة لمن يفضّل تقليلها في إعدادات جهازه."
+        },
+        "features": {
+          "en": "Arabic and English with full right-to-left layout\nRunway of five looks, each with its own view and tappable points on the pieces\nAdd a full look, or single pieces from the shop\nSize estimate from height, weight, build and preferred fit\nShop filters by category and a product search\nBag with quantities and totals, and a wishlist, both saved in the browser\nCheckout is a demo button that only says no order is taken",
+          "ar": "العربية والإنجليزية مع تخطيط كامل من اليمين إلى اليسار\nرانواي بخمس إطلالات، لكل منها شاشتها ونقاط تفاعلية على القطع\nإضافة الإطلالة كاملة، أو قطع منفردة من المتجر\nتقدير المقاس من الطول والوزن وبنية الجسم والقَصّة المفضلة\nتصفية المتجر حسب التصنيف مع بحث في القطع\nسلة بالكميات والإجمالي، وقائمة مفضلة، وكلاهما محفوظ في المتصفح\nزر إتمام الشراء للعرض فقط ويوضح أنه لا يتم استقبال طلبات"
+        },
+        "dashboard": {
+          "en": "",
+          "ar": ""
+        },
+        "responsibilities": {
+          "en": "Visual design and art direction\nFront-end build in plain HTML, CSS and JavaScript\nArabic and English interface\nResponsive layout and reduced-motion support\nDeployment to Cloudflare Workers",
+          "ar": "التصميم البصري والاتجاه الفني\nبناء الواجهة بـ HTML وCSS وJavaScript دون أطر عمل\nواجهة بالعربية والإنجليزية\nتخطيط متجاوب ودعم تقليل الحركة\nالنشر على Cloudflare Workers"
+        },
+        "results": {
+          "en": "Live on Cloudflare, built with no framework and no build step, and usable in both Arabic and English.",
+          "ar": "المشروع منشور على Cloudflare، ومبني دون إطار عمل أو خطوة بناء، ويعمل بالعربية والإنجليزية."
+        }
+      },
+      {
+        "id": "prj-feet-wear",
+        "order": 18,
+        "status": "published",
+        "updatedAt": "2026-12-30T09:00:00.000Z",
+        "slug": "feet-wear",
+        "title": {
+          "en": "Feet Wear — Shoe Store Concept",
+          "ar": "Feet Wear — تصميم متجر أحذية"
+        },
+        "summary": {
+          "en": "An Arabic, right-to-left shoe storefront: browse fifteen pairs across three categories, pick a size, save favorites and review the bag before ordering.",
+          "ar": "متجر أحذية بالعربية من اليمين لليسار: تصفّح خمسة عشر زوجًا في ثلاثة أقسام، اختر المقاس، احفظ المفضلة وراجع السلة قبل الطلب."
+        },
+        "category": "e-commerce",
+        "image": "/images/projects/feet-wear/cover.webp",
+        "gallery": [
+          {
+            "src": "/images/projects/feet-wear/cover.webp",
+            "caption": {
+              "en": "Home page",
+              "ar": "الصفحة الرئيسية"
+            }
+          },
+          {
+            "src": "/images/projects/feet-wear/shop.webp",
+            "caption": {
+              "en": "Shop with categories, search and sorting",
+              "ar": "المتجر مع الأقسام والبحث والترتيب"
+            }
+          },
+          {
+            "src": "/images/projects/feet-wear/product.webp",
+            "caption": {
+              "en": "Product page with size selection",
+              "ar": "صفحة المنتج واختيار المقاس"
+            }
+          },
+          {
+            "src": "/images/projects/feet-wear/about.webp",
+            "caption": {
+              "en": "About page",
+              "ar": "صفحة من نحن"
+            }
+          },
+          {
+            "src": "/images/projects/feet-wear/size-guide.webp",
+            "caption": {
+              "en": "Size guide",
+              "ar": "دليل المقاسات"
+            }
+          },
+          {
+            "src": "/images/projects/feet-wear/mobile.webp",
+            "caption": {
+              "en": "Mobile views",
+              "ar": "العرض على الموبايل"
+            }
+          }
+        ],
+        "stack": "Vite, JavaScript, CSS, Cloudflare Workers",
+        "liveUrl": "https://feet-wear.mohamedselim.workers.dev",
+        "githubUrl": "",
+        "featured": false,
+        "projectStatus": "completed",
+        "year": "2026",
+        "role": {
+          "en": "Design and front-end development",
+          "ar": "تصميم وتطوير الواجهة الأمامية"
+        },
+        "client": {
+          "en": "Self-initiated concept",
+          "ar": "مشروع مفاهيمي ذاتي"
+        },
+        "timeline": {
+          "en": "",
+          "ar": ""
+        },
+        "overview": {
+          "en": "Feet Wear is a self-initiated concept, not a client project: a front-end demo of a shoe store. Prices are sample figures and it takes no payments.",
+          "ar": "Feet Wear مشروع مفاهيمي ذاتي وليس لعميل: عرض واجهة لمتجر أحذية. الأسعار تجريبية ولا يستقبل أي مدفوعات."
+        },
+        "challenge": {
+          "en": "Make a product-led store feel complete on a phone, in right-to-left Arabic.",
+          "ar": "أن يبدو متجر قائم على عرض المنتج مكتملًا على الموبايل وبالعربية من اليمين لليسار."
+        },
+        "solution": {
+          "en": "A static single-page storefront with its own routes for the shop, product, bag, favorites and help pages. A size has to be chosen before a pair goes into the bag, and checkout produces an order summary the shopper can copy.",
+          "ar": "واجهة ثابتة من صفحة واحدة بمسارات للمتجر والمنتج والسلة والمفضلة وصفحات المساعدة. لا يُضاف الحذاء للسلة قبل اختيار المقاس، وصفحة الطلب تنتج ملخصًا يمكن للمشتري نسخه."
+        },
+        "features": {
+          "en": "Arabic right-to-left layout\nShop with categories, search and sorting\nProduct pages with size selection\nBag and favorites saved in the browser\nSize guide and help pages",
+          "ar": "واجهة عربية من اليمين لليسار\nمتجر بأقسام وبحث وترتيب\nصفحات منتج مع اختيار المقاس\nسلة ومفضلة محفوظة في المتصفح\nدليل مقاسات وصفحات مساعدة"
+        },
+        "dashboard": {
+          "en": "",
+          "ar": ""
+        },
+        "responsibilities": {
+          "en": "Interface design\nFront-end build in JavaScript and CSS\nResponsive layout\nDeployment",
+          "ar": "تصميم الواجهة\nبناء الواجهة بـ JavaScript و CSS\nتصميم متجاوب\nالنشر"
+        },
+        "results": {
+          "en": "Live on Cloudflare as a static site that works on phones and desktops.",
+          "ar": "المشروع منشور على Cloudflare كموقع ثابت يعمل على الموبايل والكمبيوتر."
+        }
+      }
     ],
 
     services: [

@@ -2296,6 +2296,113 @@ export function createSeed(): Content {
           "en": "Live on Cloudflare as a static site that works on phones and desktops.",
           "ar": "المشروع منشور على Cloudflare كموقع ثابت يعمل على الموبايل والكمبيوتر."
         }
+      },
+      {
+        "id": "prj-sira",
+        "order": 19,
+        "status": "published",
+        "updatedAt": "2026-12-30T12:00:00.000Z",
+        "slug": "sira-jewelry",
+        "title": {
+          "en": "SIRA — 3D Jewelry Store Concept",
+          "ar": "سيرا — تصور متجر مجوهرات ثلاثي الأبعاد"
+        },
+        "summary": {
+          "en": "A motion study of a jewelry storefront: a real-time 3D serpent turns into a gold cuff on the wrist as you scroll. Checkout is a preview only.",
+          "ar": "تجربة حركة لمتجر مجوهرات: ثعبان ثلاثي الأبعاد يتحول مع التمرير إلى إسورة ذهبية على المعصم. الدفع للمعاينة فقط."
+        },
+        "category": "e-commerce",
+        "image": "/images/projects/sira/cover.webp",
+        "gallery": [
+          {
+            "src": "/images/projects/sira/reveal.webp",
+            "caption": {
+              "en": "Scrolling turns the serpent to gold",
+              "ar": "التمرير يحوّل الثعبان إلى ذهب"
+            }
+          },
+          {
+            "src": "/images/projects/sira/wrist.webp",
+            "caption": {
+              "en": "The cuff closing on the wrist",
+              "ar": "الإسورة وهي تلتف على المعصم"
+            }
+          },
+          {
+            "src": "/images/projects/sira/collection.webp",
+            "caption": {
+              "en": "The collection grid",
+              "ar": "صفحة المجموعة"
+            }
+          },
+          {
+            "src": "/images/projects/sira/product.webp",
+            "caption": {
+              "en": "Product page with metal, stone and size options",
+              "ar": "صفحة المنتج واختيار المعدن والحجر والمقاس"
+            }
+          },
+          {
+            "src": "/images/projects/sira/checkout.webp",
+            "caption": {
+              "en": "Checkout preview",
+              "ar": "معاينة صفحة الدفع"
+            }
+          },
+          {
+            "src": "/images/projects/sira/mobile.webp",
+            "caption": {
+              "en": "On phones",
+              "ar": "على الموبايل"
+            }
+          }
+        ],
+        "stack": "JavaScript, Three.js, WebGL, Vite, Cloudflare Workers",
+        "liveUrl": "https://sira.mohamedselim.workers.dev",
+        "githubUrl": "",
+        "featured": false,
+        "projectStatus": "completed",
+        "year": "2026",
+        "role": {
+          "en": "Design study and front-end development",
+          "ar": "دراسة التصميم وتطوير الواجهة"
+        },
+        "client": {
+          "en": "Self-initiated concept",
+          "ar": "مشروع مفاهيمي ذاتي"
+        },
+        "timeline": {
+          "en": "",
+          "ar": ""
+        },
+        "overview": {
+          "en": "SIRA is a self-initiated study that recreates the design and motion of a reference video as a working storefront with a fictional jewelry brand.",
+          "ar": "سيرا تجربة ذاتية لإعادة تنفيذ تصميم وحركة فيديو مرجعي كمتجر يعمل بالفعل، لعلامة مجوهرات خيالية."
+        },
+        "challenge": {
+          "en": "Keep one 3D object continuous across the scroll story and page transitions, on both phones and desktops.",
+          "ar": "الحفاظ على عنصر ثلاثي الأبعاد واحد متصل عبر قصة التمرير والانتقال بين الصفحات، على الموبايل والكمبيوتر."
+        },
+        "solution": {
+          "en": "One persistent WebGL canvas behind hash routes, with the serpent posed by scroll position and re-framed for each page.",
+          "ar": "لوحة WebGL واحدة ثابتة خلف كل الصفحات، ووضعية الثعبان مرتبطة بموضع التمرير ويُعاد ضبطها لكل صفحة."
+        },
+        "features": {
+          "en": "Scroll-driven 3D reveal\nGemstone and metal switching\nRotatable product viewer\nBag and checkout preview\nReduced-motion support",
+          "ar": "كشف ثلاثي الأبعاد مع التمرير\nتبديل الأحجار والمعادن\nعارض منتج قابل للدوران\nحقيبة ومعاينة دفع\nدعم تقليل الحركة"
+        },
+        "dashboard": {
+          "en": "",
+          "ar": ""
+        },
+        "responsibilities": {
+          "en": "Interface recreation\n3D scene and motion\nResponsive layout\nDeployment",
+          "ar": "إعادة بناء الواجهة\nالمشهد ثلاثي الأبعاد والحركة\nتصميم متجاوب\nالنشر"
+        },
+        "results": {
+          "en": "Live on Cloudflare and usable on phones and desktops. No payment or order is processed.",
+          "ar": "منشور على Cloudflare ويعمل على الموبايل والكمبيوتر. لا تتم أي عملية دفع أو طلب."
+        }
       }
     ],
 

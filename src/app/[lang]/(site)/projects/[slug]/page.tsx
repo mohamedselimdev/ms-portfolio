@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, CalendarDays, CheckCircle2, CircleDot, Clock, Eye, Info, Layers, Lightbulb, ListChecks, Quote, Star, Target, TrendingUp, User } from "lucide-react";
 import { getMessages } from "@/i18n";
 import { hasText, isLocale, lines, list, plain, tl } from "@/i18n/config";
 import { Highlight } from "@/components/ui/Highlight";
-import { getProjectBySlug, published } from "@/lib/content";
+import { getProjectBySlug, getSiteContent, published } from "@/lib/content";
 import { pageMeta } from "@/lib/metadata";
 import { siteUrl, updatedLabel } from "@/lib/utils";
 import { GithubIcon, Icon, TechIcon } from "@/components/icons";
@@ -28,7 +28,13 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
   const data = await getProjectBySlug(slug);
-  if (!data) notFound();
+  if (!data) {
+    // A project that was hidden (set to draft) used to be public and may still be in Google's index or in old links:
+    // send it to the projects list with a permanent redirect instead of a 404. Unknown slugs still 404.
+    const { projects } = await getSiteContent();
+    if (projects.some((p) => p.slug === slug)) permanentRedirect(`/${lang}/projects`);
+    notFound();
+  }
   const { project, next, content } = data;
   const t = getMessages(lang);
   const category = content.categories.find((c) => c.slug === project.category);

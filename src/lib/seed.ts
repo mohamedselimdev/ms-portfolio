@@ -2091,52 +2091,52 @@ export function createSeed(): Content {
           "ar": "واجهة متجر ستريت وير بالعربية والإنجليزية يبدأ فيها التسوق من الإطلالة: تصفح خمس إطلالات على الرانواي، وافتح أي واحدة وأضفها كاملة إلى السلة، أو اختر القطع منفردة من المتجر."
         },
         "category": "e-commerce",
-        "image": "/images/projects/zell/cover.webp",
+        "image": "/images/projects/zell/cover-v2.webp",
         "gallery": [
           {
-            "src": "/images/projects/zell/cover.webp",
+            "src": "/images/projects/zell/cover-v2.webp",
             "caption": {
               "en": "Homepage on desktop and mobile",
               "ar": "الصفحة الرئيسية على الكمبيوتر والموبايل"
             }
           },
           {
-            "src": "/images/projects/zell/runway.webp",
+            "src": "/images/projects/zell/runway-v2.webp",
             "caption": {
               "en": "Runway: five looks side by side, each one opens",
               "ar": "الرانواي: خمس إطلالات جنبًا إلى جنب، وكل واحدة تُفتح"
             }
           },
           {
-            "src": "/images/projects/zell/look.webp",
+            "src": "/images/projects/zell/look-v2.webp",
             "caption": {
               "en": "A single look with its pieces, sizes and full-look price",
               "ar": "إطلالة واحدة بقطعها ومقاساتها وسعرها الكامل"
             }
           },
           {
-            "src": "/images/projects/zell/shop.webp",
+            "src": "/images/projects/zell/shop-v2.webp",
             "caption": {
               "en": "Shop grid with category filters and search",
               "ar": "المتجر مع تصنيفات القطع والبحث"
             }
           },
           {
-            "src": "/images/projects/zell/campaign.webp",
+            "src": "/images/projects/zell/campaign-v2.webp",
             "caption": {
-              "en": "Campaign section (stock photography from Unsplash)",
-              "ar": "قسم الحملة (صورة جاهزة من Unsplash)"
+              "en": "Campaign section",
+              "ar": "قسم الحملة"
             }
           },
           {
-            "src": "/images/projects/zell/home-ar.webp",
+            "src": "/images/projects/zell/home-ar-v2.webp",
             "caption": {
               "en": "Arabic version, right-to-left",
               "ar": "النسخة العربية من اليمين إلى اليسار"
             }
           },
           {
-            "src": "/images/projects/zell/mobile.webp",
+            "src": "/images/projects/zell/mobile-v2.webp",
             "caption": {
               "en": "Homepage, a look and the bag on mobile",
               "ar": "الرئيسية وإطلالة والسلة على الموبايل"
@@ -2162,8 +2162,8 @@ export function createSeed(): Content {
           "ar": ""
         },
         "overview": {
-          "en": "ZELL is a self-initiated concept, not a client project: a front-end demo of a streetwear store with five looks, twelve pieces and a size finder. It takes no payments and processes no orders. The photography is stock from Unsplash, cut out and retouched.",
-          "ar": "ظل مشروع مفاهيمي ذاتي وليس عملًا لعميل: نموذج واجهة أمامية لمتجر ملابس ستريت وير بخمس إطلالات واثنتي عشرة قطعة وأداة لتقدير المقاس. لا توجد فيه عمليات دفع ولا استقبال طلبات. الصور جاهزة من Unsplash بعد قص خلفياتها وتعديلها."
+          "en": "ZELL is a self-initiated concept, not a client project: a front-end demo of a streetwear store with five looks, fifteen pieces and a size finder. It takes no payments and processes no orders.",
+          "ar": "ظل مشروع مفاهيمي ذاتي وليس عملًا لعميل: نموذج واجهة أمامية لمتجر ملابس ستريت وير بخمس إطلالات وخمس عشرة قطعة وأداة لتقدير المقاس. لا توجد فيه عمليات دفع ولا استقبال طلبات."
         },
         "challenge": {
           "en": "Make an editorial, motion-led page still work as a store, on phones and in right-to-left Arabic.",

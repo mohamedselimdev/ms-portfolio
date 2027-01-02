@@ -2824,6 +2824,106 @@ export function createSeed(): Content {
           "en": "Live in Arabic and English, on phone and desktop.",
           "ar": "منشور بالعربي والإنجليزي، على الموبايل والكمبيوتر."
         }
+      },
+      {
+        "id": "prj-sola",
+        "order": 24,
+        "status": "published",
+        "updatedAt": "2027-01-02T09:00:00.000Z",
+        "slug": "sola",
+        "title": {
+          "en": "Sola — Beauty Store Concept",
+          "ar": "صولا — تصور متجر تجميل"
+        },
+        "summary": {
+          "en": "A beauty store concept where you pick a polish shade and see it on a hand before adding it to the bag.",
+          "ar": "تصور متجر تجميل تختار فيه درجة طلاء الأظافر وتراها على يد قبل إضافتها إلى الحقيبة."
+        },
+        "category": "e-commerce",
+        "image": "/images/projects/sola/cover.webp",
+        "gallery": [
+          {
+            "src": "/images/projects/sola/cover.webp",
+            "caption": {
+              "en": "The shade picker with the hand",
+              "ar": "اختيار الدرجة مع اليد"
+            }
+          },
+          {
+            "src": "/images/projects/sola/hand.webp",
+            "caption": {
+              "en": "Shades shown on a hand",
+              "ar": "الدرجات معروضة على اليد"
+            }
+          },
+          {
+            "src": "/images/projects/sola/collection.webp",
+            "caption": {
+              "en": "The nail polish collection",
+              "ar": "مجموعة طلاء الأظافر"
+            }
+          },
+          {
+            "src": "/images/projects/sola/lips.webp",
+            "caption": {
+              "en": "Lips, cheeks and brows",
+              "ar": "الشفاه والخدود والحواجب"
+            }
+          },
+          {
+            "src": "/images/projects/sola/mobile.webp",
+            "caption": {
+              "en": "On a phone",
+              "ar": "على الموبايل"
+            }
+          }
+        ],
+        "stack": "HTML, CSS, JavaScript, Cloudflare Workers",
+        "liveUrl": "https://sola.mohamedselim.workers.dev",
+        "githubUrl": "",
+        "featured": false,
+        "projectStatus": "completed",
+        "year": "2027",
+        "role": {
+          "en": "Design and front-end development",
+          "ar": "التصميم وتطوير الواجهة"
+        },
+        "client": {
+          "en": "Self-initiated concept",
+          "ar": "مشروع مفاهيمي ذاتي"
+        },
+        "timeline": {
+          "en": "Concept build",
+          "ar": "بناء تصوري"
+        },
+        "overview": {
+          "en": "Sola is a fictional beauty brand built as a concept store. Nothing is sold, and prices and figures are samples.",
+          "ar": "صولا علامة تجميل خيالية نُفذت كمتجر تصوري. لا يوجد بيع، والأسعار والأرقام افتراضية."
+        },
+        "challenge": {
+          "en": "A bottle photo does not tell a shopper how a colour will look on a hand.",
+          "ar": "صورة الزجاجة وحدها لا تُظهر للمشتري شكل اللون على اليد."
+        },
+        "solution": {
+          "en": "Picking a shade repaints the nails and the whole backdrop, and each card can switch from the bottle to the hand.",
+          "ar": "اختيار الدرجة يلوّن الأظافر والخلفية كلها، وكل بطاقة تتحول من صورة الزجاجة إلى اليد."
+        },
+        "features": {
+          "en": "Six polish shades previewed on a hand\nClose-up view of the hand\nLip gloss, blush and brow gel collection\nBag counter that survives a reload\nKeyboard and touch friendly\nResponsive layout",
+          "ar": "ست درجات طلاء تُعاين على اليد\nعرض مقرّب لليد\nمجموعة ملمع شفاه وأحمر خدود وجل حواجب\nعداد حقيبة يبقى بعد إعادة التحميل\nيعمل بلوحة المفاتيح واللمس\nتصميم متجاوب"
+        },
+        "dashboard": {
+          "en": "No dashboard: a static site.",
+          "ar": "لا توجد لوحة تحكم: موقع ثابت."
+        },
+        "responsibilities": {
+          "en": "Design, front-end code, deployment. Hand photography from Pexels.",
+          "ar": "التصميم، كود الواجهة، النشر. صور اليد من Pexels."
+        },
+        "results": {
+          "en": "Live and working on phone and desktop.",
+          "ar": "منشور ويعمل على الموبايل والكمبيوتر."
+        }
       }
     ],
 

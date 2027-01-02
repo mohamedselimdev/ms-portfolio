@@ -2617,6 +2617,99 @@ export function createSeed(): Content {
           "en": "Live in Arabic and English, on phone and desktop.",
           "ar": "منشور بالعربي والإنجليزي، على الموبايل والكمبيوتر."
         }
+      },
+      {
+        "id": "prj-abaya",
+        "order": 22,
+        "status": "published",
+        "updatedAt": "2027-01-02T12:00:00.000Z",
+        "slug": "abaya",
+        "title": {
+          "en": "Abaya — Three-Piece Look Store Concept",
+          "ar": "عباية — تصور متجر أطقم عبايات"
+        },
+        "summary": {
+          "en": "A store concept where every abaya comes with its dress and sheila. Recreated from a reference video; the bag is a demo with no orders or payment.",
+          "ar": "تصور متجر تأتي فيه كل عباية بفستانها وشيلتها. أعيد بناؤه من فيديو مرجعي، والحقيبة تجريبية بدون طلبات أو دفع."
+        },
+        "category": "e-commerce",
+        "image": "/images/projects/abaya/cover.webp",
+        "gallery": [
+          {
+            "src": "/images/projects/abaya/look.webp",
+            "caption": {
+              "en": "One look and its three pieces",
+              "ar": "طقم واحد وقطعه الثلاث"
+            }
+          },
+          {
+            "src": "/images/projects/abaya/mannequin.webp",
+            "caption": {
+              "en": "The same look on a mannequin",
+              "ar": "الطقم نفسه على مانيكان"
+            }
+          },
+          {
+            "src": "/images/projects/abaya/bag.webp",
+            "caption": {
+              "en": "The demo bag after adding a full look",
+              "ar": "الحقيبة التجريبية بعد إضافة طقم كامل"
+            }
+          },
+          {
+            "src": "/images/projects/abaya/mobile.webp",
+            "caption": {
+              "en": "The store on a phone",
+              "ar": "المتجر على الموبايل"
+            }
+          }
+        ],
+        "stack": "HTML, CSS, JavaScript, Cloudflare Workers",
+        "liveUrl": "https://abaya.mohamedselim.workers.dev",
+        "githubUrl": "",
+        "featured": false,
+        "projectStatus": "completed",
+        "year": "2027",
+        "role": {
+          "en": "Design study and front-end development",
+          "ar": "دراسة التصميم وتطوير الواجهة"
+        },
+        "client": {
+          "en": "Self-initiated concept",
+          "ar": "مشروع مفاهيمي ذاتي"
+        },
+        "timeline": {
+          "en": "",
+          "ar": ""
+        },
+        "overview": {
+          "en": "Abaya is an Arabic right-to-left store concept built around six complete looks: an abaya, a dress and a sheila sold together or piece by piece.",
+          "ar": "عباية تصور متجر عربي مبني على ستة أطقم كاملة: عباية وفستان وشيلة، تُشترى معًا أو قطعة قطعة."
+        },
+        "challenge": {
+          "en": "Show a three-piece look as one outfit while each piece keeps its own size and price.",
+          "ar": "عرض الطقم كقطعة واحدة متناسقة مع احتفاظ كل قطعة بمقاسها وسعرها."
+        },
+        "solution": {
+          "en": "A look carousel with a floating view and a mannequin view sits beside the three pieces, with per-piece sizes and one button for the full look.",
+          "ar": "عارض أطقم بوضعين، طافية وعلى مانيكان، بجانب القطع الثلاث بمقاس لكل قطعة وزر واحد للطقم كاملًا."
+        },
+        "features": {
+          "en": "Six looks with floating and mannequin views\nPer-piece sizes and prices\nAdd one piece or the full look\nFull clothing rail with a closer view\nDemo bag saved in the browser\nOpening curtain that respects reduced motion",
+          "ar": "ستة أطقم بعرض طافٍ وعلى مانيكان\nمقاس وسعر لكل قطعة\nإضافة قطعة أو الطقم كاملًا\nعلّاقة بكل القطع مع تكبير للقطعة\nحقيبة تجريبية محفوظة في المتصفح\nستارة افتتاحية تحترم تقليل الحركة"
+        },
+        "dashboard": {
+          "en": "",
+          "ar": ""
+        },
+        "responsibilities": {
+          "en": "Interface design\nFront-end development\nResponsive right-to-left layout\nDeployment",
+          "ar": "تصميم الواجهة\nتطوير الواجهة الأمامية\nتخطيط متجاوب من اليمين لليسار\nالنشر"
+        },
+        "results": {
+          "en": "A live concept that works on mobile and desktop.",
+          "ar": "تصور منشور يعمل على الموبايل والكمبيوتر."
+        }
       }
     ],
 

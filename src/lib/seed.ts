@@ -2710,6 +2710,120 @@ export function createSeed(): Content {
           "en": "A live concept that works on mobile and desktop.",
           "ar": "تصور منشور يعمل على الموبايل والكمبيوتر."
         }
+      },
+      {
+        "id": "prj-rjd",
+        "order": 23,
+        "status": "published",
+        "updatedAt": "2027-01-02T09:00:00.000Z",
+        "slug": "rjd-desert-train",
+        "title": {
+          "en": "RJD — Desert Train Booking Concept",
+          "ar": "RJD — تصور حجز قطار صحراوي"
+        },
+        "summary": {
+          "en": "A 3D seat booking concept for a desert sleeper train: pick a class and a seat, look out of your window, and get a demo ticket.",
+          "ar": "تصور ثلاثي الأبعاد لحجز مقاعد قطار نوم صحراوي: اختر الدرجة والكرسي، وانظر من نافذتك، واستلم تذكرة تجريبية."
+        },
+        "category": "web-apps",
+        "image": "/images/projects/rjd/cover.webp",
+        "gallery": [
+          {
+            "src": "/images/projects/rjd/cover.webp",
+            "caption": {
+              "en": "Choosing a class beside the train",
+              "ar": "اختيار الدرجة بجانب القطار"
+            }
+          },
+          {
+            "src": "/images/projects/rjd/seats.webp",
+            "caption": {
+              "en": "Economy seat map",
+              "ar": "خريطة مقاعد الدرجة الاقتصادية"
+            }
+          },
+          {
+            "src": "/images/projects/rjd/inside.webp",
+            "caption": {
+              "en": "The view from the chosen seat",
+              "ar": "المنظر من الكرسي المختار"
+            }
+          },
+          {
+            "src": "/images/projects/rjd/royal.webp",
+            "caption": {
+              "en": "Royal Suite window",
+              "ar": "نافذة الجناح الملكي"
+            }
+          },
+          {
+            "src": "/images/projects/rjd/ticket.webp",
+            "caption": {
+              "en": "Demo ticket",
+              "ar": "التذكرة التجريبية"
+            }
+          },
+          {
+            "src": "/images/projects/rjd/home-ar.webp",
+            "caption": {
+              "en": "Arabic version, premium carriage",
+              "ar": "النسخة العربية، العربة المميزة"
+            }
+          },
+          {
+            "src": "/images/projects/rjd/mobile.webp",
+            "caption": {
+              "en": "On a phone",
+              "ar": "على الموبايل"
+            }
+          }
+        ],
+        "stack": "Three.js, Vite, JavaScript, Cloudflare Workers",
+        "liveUrl": "https://rjd.mohamedselim.workers.dev",
+        "githubUrl": "",
+        "featured": false,
+        "projectStatus": "completed",
+        "year": "2027",
+        "role": {
+          "en": "Design and front-end development",
+          "ar": "التصميم وتطوير الواجهة"
+        },
+        "client": {
+          "en": "Self-initiated concept",
+          "ar": "مشروع مفاهيمي ذاتي"
+        },
+        "timeline": {
+          "en": "Concept build",
+          "ar": "بناء تصوري"
+        },
+        "overview": {
+          "en": "RJD is a fictional desert train built as a concept demo. There are no real trains or payments, prices are made up, and the ticket is not valid for travel.",
+          "ar": "RJD قطار صحراوي خيالي نُفذ كعرض تصوري. لا توجد قطارات ولا مدفوعات حقيقية، والأسعار افتراضية، والتذكرة لا تصلح للسفر."
+        },
+        "challenge": {
+          "en": "Let a visitor understand what each class and seat is like before choosing, without a plain form and seat grid.",
+          "ar": "أن يفهم الزائر شكل كل درجة وكل كرسي قبل الاختيار، بدلاً من نموذج تقليدي وشبكة مقاعد."
+        },
+        "solution": {
+          "en": "A real-time 3D scene: the camera flies over the train, steps into the carriage, lets you pick a seat on the model and look around from it.",
+          "ar": "مشهد ثلاثي الأبعاد لحظي: الكاميرا تحلق فوق القطار، وتدخل العربة، فتختار الكرسي من المجسم وتنظر حولك من مكانه."
+        },
+        "features": {
+          "en": "Three classes: Economy, Premium and Royal Suite\nSeat picking inside the 3D carriage\nLook around from your seat\nDemo ticket with the view from the seat\nMotion toggle for a calmer experience\nArabic and English",
+          "ar": "ثلاث درجات: اقتصادية ومميزة وجناح ملكي\nاختيار الكرسي داخل العربة ثلاثية الأبعاد\nالنظر حولك من كرسيك\nتذكرة تجريبية بصورة المنظر من الكرسي\nزر للحركة لتجربة أهدأ\nعربي وإنجليزي"
+        },
+        "dashboard": {
+          "en": "No dashboard: a static site.",
+          "ar": "لا توجد لوحة تحكم: موقع ثابت."
+        },
+        "responsibilities": {
+          "en": "Art direction, 3D scene, front-end code, deployment.",
+          "ar": "الإخراج البصري، المشهد ثلاثي الأبعاد، كود الواجهة، النشر."
+        },
+        "results": {
+          "en": "Live in Arabic and English, on phone and desktop.",
+          "ar": "منشور بالعربي والإنجليزي، على الموبايل والكمبيوتر."
+        }
       }
     ],
 

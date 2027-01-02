@@ -2715,7 +2715,7 @@ export function createSeed(): Content {
         "id": "prj-rjd",
         "order": 23,
         "status": "published",
-        "updatedAt": "2027-01-02T09:00:00.000Z",
+        "updatedAt": "2027-01-02T13:00:00.000Z",
         "slug": "rjd-desert-train",
         "title": {
           "en": "RJD — Desert Train Booking Concept",
@@ -2726,52 +2726,59 @@ export function createSeed(): Content {
           "ar": "تصور ثلاثي الأبعاد لحجز مقاعد قطار نوم صحراوي: اختر الدرجة والكرسي، وانظر من نافذتك، واستلم تذكرة تجريبية."
         },
         "category": "web-apps",
-        "image": "/images/projects/rjd/cover.webp",
+        "image": "/images/projects/rjd/cover-v2.webp",
         "gallery": [
           {
-            "src": "/images/projects/rjd/cover.webp",
+            "src": "/images/projects/rjd/cover-v2.webp",
             "caption": {
               "en": "Choosing a class beside the train",
               "ar": "اختيار الدرجة بجانب القطار"
             }
           },
           {
-            "src": "/images/projects/rjd/seats.webp",
+            "src": "/images/projects/rjd/seats-v2.webp",
             "caption": {
               "en": "Economy seat map",
               "ar": "خريطة مقاعد الدرجة الاقتصادية"
             }
           },
           {
-            "src": "/images/projects/rjd/inside.webp",
+            "src": "/images/projects/rjd/inside-v2.webp",
             "caption": {
               "en": "The view from the chosen seat",
               "ar": "المنظر من الكرسي المختار"
             }
           },
           {
-            "src": "/images/projects/rjd/royal.webp",
+            "src": "/images/projects/rjd/premium-v2.webp",
+            "caption": {
+              "en": "The view from a Premium armchair",
+              "ar": "المنظر من مقعد الدرجة المميزة"
+            }
+          },
+          {
+            "src": "/images/projects/rjd/royal-v2.webp",
             "caption": {
               "en": "Royal Suite window",
               "ar": "نافذة الجناح الملكي"
             }
           },
           {
-            "src": "/images/projects/rjd/ticket.webp",
+            "src": "/images/projects/rjd/ticket-v2.webp",
             "caption": {
               "en": "Demo ticket",
               "ar": "التذكرة التجريبية"
             }
           },
           {
-            "src": "/images/projects/rjd/home-ar.webp",
+            "src": "/images/projects/rjd/home-ar-v2.webp",
             "caption": {
               "en": "Arabic version, premium carriage",
               "ar": "النسخة العربية، العربة المميزة"
             }
           },
           {
-            "src": "/images/projects/rjd/mobile.webp",
+            "src": "/images/projects/rjd/mobile-v2.webp",
             "caption": {
               "en": "On a phone",
               "ar": "على الموبايل"

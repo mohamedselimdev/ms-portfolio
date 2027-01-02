@@ -1,0 +1,9 @@
+-- Point the RJD project at its new screenshots; skips if the cover was changed in the CMS.
+UPDATE docs
+SET value = json_set(value,
+      '$.projects[' || (SELECT key FROM json_each(docs.value, '$.projects') WHERE json_extract(json_each.value, '$.id') = 'prj-rjd') || '].image', '/images/projects/rjd/cover-v2.webp',
+      '$.projects[' || (SELECT key FROM json_each(docs.value, '$.projects') WHERE json_extract(json_each.value, '$.id') = 'prj-rjd') || '].gallery', json('[{"src":"/images/projects/rjd/cover-v2.webp","caption":{"en":"Choosing a class beside the train","ar":"اختيار الدرجة بجانب القطار"}},{"src":"/images/projects/rjd/seats-v2.webp","caption":{"en":"Economy seat map","ar":"خريطة مقاعد الدرجة الاقتصادية"}},{"src":"/images/projects/rjd/inside-v2.webp","caption":{"en":"The view from the chosen seat","ar":"المنظر من الكرسي المختار"}},{"src":"/images/projects/rjd/premium-v2.webp","caption":{"en":"The view from a Premium armchair","ar":"المنظر من مقعد الدرجة المميزة"}},{"src":"/images/projects/rjd/royal-v2.webp","caption":{"en":"Royal Suite window","ar":"نافذة الجناح الملكي"}},{"src":"/images/projects/rjd/ticket-v2.webp","caption":{"en":"Demo ticket","ar":"التذكرة التجريبية"}},{"src":"/images/projects/rjd/home-ar-v2.webp","caption":{"en":"Arabic version, premium carriage","ar":"النسخة العربية، العربة المميزة"}},{"src":"/images/projects/rjd/mobile-v2.webp","caption":{"en":"On a phone","ar":"على الموبايل"}}]'),
+      '$.projects[' || (SELECT key FROM json_each(docs.value, '$.projects') WHERE json_extract(json_each.value, '$.id') = 'prj-rjd') || '].updatedAt', '2027-01-02T13:00:00.000Z'),
+    updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+WHERE key = 'content'
+  AND EXISTS (SELECT 1 FROM json_each(docs.value, '$.projects') WHERE json_extract(json_each.value, '$.id') = 'prj-rjd' AND json_extract(json_each.value, '$.image') = '/images/projects/rjd/cover.webp');

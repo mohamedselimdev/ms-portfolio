@@ -3152,7 +3152,107 @@ export function createSeed(): Content {
           "en": "Live and working on phone and desktop.",
           "ar": "منشور ويعمل على الموبايل والكمبيوتر."
         }
-      }
+      },
+      {
+        "id": "prj-orvit",
+        "order": 28,
+        "status": "published",
+        "updatedAt": "2027-01-02T18:17:40.328Z",
+        "slug": "orvit",
+        "title": {
+          "en": "ORVIT — Shop the Look Concept",
+          "ar": "ORVIT — تصور متجر «اشترِ الإطلالة»"
+        },
+        "summary": {
+          "en": "A self-initiated fashion store concept where the model changes outfits and each look can be bought piece by piece. Inspired by an Instagram reel for the brand ORBIT; not affiliated.",
+          "ar": "تصور ذاتي لمتجر أزياء يتبدل فيه لبس العارض وتشتري الإطلالة قطعة قطعة. مستوحى من فيديو على إنستجرام لعلامة ORBIT، ولا توجد أي علاقة بها."
+        },
+        "category": "e-commerce",
+        "image": "/images/projects/orvit/cover.webp",
+        "gallery": [
+          {
+            "src": "/images/projects/orvit/cover.webp",
+            "caption": {
+              "en": "The shop the look stage",
+              "ar": "واجهة «اشترِ الإطلالة»"
+            }
+          },
+          {
+            "src": "/images/projects/orvit/look.webp",
+            "caption": {
+              "en": "Switching to another look",
+              "ar": "التبديل إلى إطلالة أخرى"
+            }
+          },
+          {
+            "src": "/images/projects/orvit/night.webp",
+            "caption": {
+              "en": "A third outfit",
+              "ar": "إطلالة ثالثة"
+            }
+          },
+          {
+            "src": "/images/projects/orvit/bag.webp",
+            "caption": {
+              "en": "The bag with the full look",
+              "ar": "الحقيبة بعد إضافة الإطلالة كاملة"
+            }
+          },
+          {
+            "src": "/images/projects/orvit/mobile.webp",
+            "caption": {
+              "en": "On a phone",
+              "ar": "على الموبايل"
+            }
+          }
+        ],
+        "stack": "HTML, CSS, JavaScript, Cloudflare Workers",
+        "liveUrl": "https://orvit.mohamedselim.workers.dev",
+        "githubUrl": "",
+        "featured": false,
+        "projectStatus": "completed",
+        "year": "2027",
+        "role": {
+          "en": "Design and front-end development",
+          "ar": "التصميم وتطوير الواجهة"
+        },
+        "client": {
+          "en": "Self-initiated concept",
+          "ar": "مشروع مفاهيمي ذاتي"
+        },
+        "timeline": {
+          "en": "Concept build",
+          "ar": "بناء تصوري"
+        },
+        "overview": {
+          "en": "A demo fashion store built around five looks. It is not client work, takes no orders or payments, and its layout and interaction are inspired by an Instagram reel for the brand ORBIT, with no affiliation.",
+          "ar": "متجر أزياء تجريبي مبني حول خمس إطلالات. ليس عملًا لعميل، ولا يستقبل طلبات أو مدفوعات، وتخطيطه وتفاعله مستوحيان من فيديو على إنستجرام لعلامة ORBIT دون أي ارتباط بها."
+        },
+        "challenge": {
+          "en": "A product grid shows items alone, not how they work together as an outfit.",
+          "ar": "شبكة المنتجات تعرض القطع منفردة، لا شكلها معًا كإطلالة."
+        },
+        "solution": {
+          "en": "One stage with a model wearing the look, and beside it the pieces with a button to add each one or the whole look.",
+          "ar": "منصة واحدة بعارض يرتدي الإطلالة، وبجانبها القطع مع زر لإضافة كل قطعة أو الإطلالة كاملة."
+        },
+        "features": {
+          "en": "Five looks with outfit switching\nAdd one piece or the full look\nBag, saved items and search\nIntro animation\nResponsive on phones",
+          "ar": "خمس إطلالات مع تبديل اللبس\nإضافة قطعة أو الإطلالة كاملة\nحقيبة ومحفوظات وبحث\nحركة افتتاحية\nمتجاوب على الموبايل"
+        },
+        "dashboard": {
+          "en": "No dashboard: a static site.",
+          "ar": "لا توجد لوحة تحكم: موقع ثابت."
+        },
+        "responsibilities": {
+          "en": "Design, front-end code, deployment.",
+          "ar": "التصميم، كود الواجهة، النشر."
+        },
+        "results": {
+          "en": "Live and working on phone and desktop.",
+          "ar": "منشور ويعمل على الموبايل والكمبيوتر."
+        }
+      },
     ],
 
     services: [

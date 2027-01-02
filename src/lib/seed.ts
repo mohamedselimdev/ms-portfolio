@@ -2931,6 +2931,120 @@ export function createSeed(): Content {
           "en": "Live and working on phone and desktop.",
           "ar": "منشور ويعمل على الموبايل والكمبيوتر."
         }
+      },
+      {
+        "id": "prj-virtual-showroom",
+        "order": 25,
+        "status": "published",
+        "updatedAt": "2027-01-02T18:00:00.000Z",
+        "slug": "virtual-showroom",
+        "title": {
+          "en": "Virtual Showroom — Unofficial Nike Concept",
+          "ar": "صالة عرض افتراضية — تصور غير رسمي لـ Nike"
+        },
+        "summary": {
+          "en": "An unofficial 3D showroom concept where you walk between store sections and open any product. Not affiliated with Nike.",
+          "ar": "تصور غير رسمي لصالة عرض ثلاثية الأبعاد تتنقل بين أقسامها وتفتح أي منتج. لا علاقة له بشركة Nike."
+        },
+        "category": "e-commerce",
+        "image": "/images/projects/virtual-showroom/cover.webp",
+        "gallery": [
+          {
+            "src": "/images/projects/virtual-showroom/cover.webp",
+            "caption": {
+              "en": "The showroom entrance",
+              "ar": "مدخل صالة العرض"
+            }
+          },
+          {
+            "src": "/images/projects/virtual-showroom/clothing.webp",
+            "caption": {
+              "en": "Clothing section",
+              "ar": "قسم الملابس"
+            }
+          },
+          {
+            "src": "/images/projects/virtual-showroom/shoes.webp",
+            "caption": {
+              "en": "Shoes section",
+              "ar": "قسم الأحذية"
+            }
+          },
+          {
+            "src": "/images/projects/virtual-showroom/caps.webp",
+            "caption": {
+              "en": "Caps wall",
+              "ar": "حائط الكابات"
+            }
+          },
+          {
+            "src": "/images/projects/virtual-showroom/bags.webp",
+            "caption": {
+              "en": "Bags section",
+              "ar": "قسم الحقائب"
+            }
+          },
+          {
+            "src": "/images/projects/virtual-showroom/product.webp",
+            "caption": {
+              "en": "Product view",
+              "ar": "صفحة المنتج"
+            }
+          },
+          {
+            "src": "/images/projects/virtual-showroom/mobile.webp",
+            "caption": {
+              "en": "On a phone",
+              "ar": "على الموبايل"
+            }
+          }
+        ],
+        "stack": "Three.js, JavaScript, Vite, Cloudflare Workers",
+        "liveUrl": "https://virtual-showroom-concept.mohamedselim.workers.dev",
+        "githubUrl": "",
+        "featured": false,
+        "projectStatus": "completed",
+        "year": "2027",
+        "role": {
+          "en": "Design and front-end development",
+          "ar": "التصميم وتطوير الواجهة"
+        },
+        "client": {
+          "en": "Self-initiated concept",
+          "ar": "مشروع مفاهيمي ذاتي"
+        },
+        "timeline": {
+          "en": "Concept build",
+          "ar": "بناء تصوري"
+        },
+        "overview": {
+          "en": "A concept showroom built in the browser with 36 products in four sections. It is unofficial and not affiliated with or endorsed by Nike; the name, logo and product photos belong to their owner. Nothing is sold and no payment is taken.",
+          "ar": "صالة عرض تصورية داخل المتصفح تضم 36 منتجًا في أربعة أقسام. المشروع غير رسمي ولا علاقة له بشركة Nike ولا يحظى بموافقتها، والاسم والشعار وصور المنتجات ملك لأصحابها. لا يوجد بيع أو دفع."
+        },
+        "challenge": {
+          "en": "A flat product grid does not feel like walking through a store.",
+          "ar": "شبكة المنتجات المسطحة لا تعطي إحساس التجول داخل متجر."
+        },
+        "solution": {
+          "en": "A 3D room with a wall for each section, where picking a product opens it with sizes and a view you can drag to turn.",
+          "ar": "غرفة ثلاثية الأبعاد بها حائط لكل قسم، واختيار المنتج يفتحه مع المقاسات وعرض يمكن سحبه لتدويره."
+        },
+        "features": {
+          "en": "3D showroom with clothing, caps, bags and shoes\nProduct view with sizes\nDrag to turn the product\nShopping cart without payment\nDirect link to each section and product",
+          "ar": "صالة ثلاثية الأبعاد للملابس والكابات والحقائب والأحذية\nعرض المنتج مع المقاسات\nالسحب لتدوير المنتج\nسلة تسوق بدون دفع\nرابط مباشر لكل قسم ومنتج"
+        },
+        "dashboard": {
+          "en": "No dashboard: a static site.",
+          "ar": "لا توجد لوحة تحكم: موقع ثابت."
+        },
+        "responsibilities": {
+          "en": "Design, front-end code, deployment.",
+          "ar": "التصميم، كود الواجهة، النشر."
+        },
+        "results": {
+          "en": "Live and working on phone and desktop.",
+          "ar": "منشور ويعمل على الموبايل والكمبيوتر."
+        }
       }
     ],
 
